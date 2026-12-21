@@ -6,7 +6,7 @@ import { ArrowUpRight, X } from "lucide-react";
 import { SITE } from "@/data/site";
 import { BentoCard } from "./bento-card";
 
-const HOVER_DELAY_MS = 420;
+const HOVER_DELAY_MS = 850;
 
 const QUADRANT_ORIGINS = [
   "0% 0%",
