@@ -37,9 +37,11 @@ export const SITE = {
   tagline:
     "Game-playing agents, neural networks from first principles, computer vision, and small tools I actually use.",
   location: "London, UK",
+  degree: "Computer Science · UCL",
   timezone: "Europe/London",
-  status: "Tinkering on ML & game AI",
   availability: "Open to opportunities",
+  achievements: ["BMO2 Merit", "Top 100 UK Catan Player"],
+  hobbies: ["Bouldering", "Puzzle games"],
   email: "hello@example.com",
   cvUrl: "/cv-placeholder.txt",
   about: [
