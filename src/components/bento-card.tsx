@@ -42,18 +42,19 @@ export function BentoCard({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)]/95 p-6 shadow-[0_1px_2px_rgba(42,34,29,0.04)] backdrop-blur-sm transition-colors duration-300 hover:border-[var(--border-hover)]",
+        "group relative overflow-hidden rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card)]/95 p-6 shadow-[0_1px_2px_rgba(42,34,29,0.04)] backdrop-blur-sm transition-colors duration-300 hover:border-[var(--border-hover)] [&>*:not([data-spotlight])]:relative [&>*:not([data-spotlight])]:z-10",
         className
       )}
     >
       {interactive && (
         <motion.div
+          data-spotlight="true"
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          className="pointer-events-none absolute -inset-px z-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           style={{ background: spotlight }}
         />
       )}
-      <div className="relative z-10 h-full">{children}</div>
+      {children}
     </div>
   );
 }
