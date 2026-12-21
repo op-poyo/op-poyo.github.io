@@ -1,0 +1,1 @@
+CV Placeholder — replace public/cv-placeholder.txt with your real public/cv.pdf and update SITE.cvUrl in src/data/site.ts.
