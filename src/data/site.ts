@@ -2,6 +2,8 @@ export interface Project {
   title: string;
   year: string;
   summary: string;
+  details: string;
+  highlights: string[];
   tags: string[];
   repo?: string;
   demo?: string;
@@ -60,6 +62,14 @@ export const SITE = {
       year: "2026",
       summary:
         "1v1 Settlers of Catan engine with heuristic, MCTS, and RL agents plus a live browser board UI.",
+      details:
+        "A complete 1v1 Settlers of Catan engine defaulting to Colonist.io rules (15 VP, balanced dice, friendly robber), paired with heuristic, information-set MCTS, and RL-ready agents plus a live SVG browser board.",
+      highlights: [
+        "Configurable 1v1 rules engine with bank, port, and bot-negotiated player trading",
+        "Information-set MCTS agent with heuristic rollouts and priors",
+        "Gym-style RL interface: 311 discrete actions & 906-float observation encoder",
+        "Zero-build FastAPI + interactive SVG hex board UI to play live in the browser",
+      ],
       tags: ["Python", "PyTorch", "FastAPI", "MCTS"],
       repo: "https://github.com/op-poyo/catan_1v1_bot",
     },
@@ -68,6 +78,14 @@ export const SITE = {
       year: "2026",
       summary:
         "Regression, MLP, CNN, and RNN implemented from first principles in Python and NumPy without ML frameworks.",
+      details:
+        "Eight progressive notebooks implementing neural networks from first principles — starting with a single neuron in pure Python and building up to vectorized NumPy MLPs, learnable CNNs, and an RNN with BPTT.",
+      highlights: [
+        "Hand-derived gradients & backprop verified numerically against PyTorch",
+        "Fixed-feature CNN (94.46% MNIST) & full learnable-kernel CNN (92.25% MNIST)",
+        "Vanilla RNN trained with backprop through time on Seattle weather (59.15% vs 47.4% baseline)",
+        "Built without ML frameworks to internalize every matrix multiply and derivative",
+      ],
       tags: ["Python", "NumPy", "Jupyter"],
       repo: "https://github.com/op-poyo/ai_from_scratch",
     },
@@ -76,6 +94,14 @@ export const SITE = {
       year: "2026",
       summary:
         "Real-time webcam page detection combining classical OpenCV contour pipelines with DocAligner.",
+      details:
+        "Real-time and batch book scanner supporting webcams, video, and image folders — detecting single pages or two-page spreads, warping them flat, cleaning shadows, and exporting searchable PDFs or Markdown.",
+      highlights: [
+        "Dual detector backends: pretrained DocAligner neural net + classical OpenCV contour pipeline",
+        "Temporal corner smoothing with automatic capture triggered on page turns",
+        "Perspective dewarping, illumination/shadow cleanup, and contrast enhancement",
+        "Exports PNGs, multi-page image/searchable PDFs, and Tesseract OCR Markdown",
+      ],
       tags: ["Python", "OpenCV", "CV"],
       repo: "https://github.com/op-poyo/book_scanner",
     },
@@ -84,6 +110,14 @@ export const SITE = {
       year: "2025",
       summary:
         "Local Codeforces analytics dashboard for tracking rating progression and spotting weak problem topics.",
+      details:
+        "Local-first Codeforces analytics dashboard built from your public submission history to pinpoint weak problem tags, surface ideal virtual contests, and recommend targeted practice problems.",
+      highlights: [
+        "Pulls public Codeforces API data and caches locally in SQLite for instant reloads",
+        "Tag-level solve/fail breakdowns and rating progression analytics",
+        "Recommends past contests for virtual participation and weak-topic problems",
+        "Runs completely locally with Python, Streamlit, and zero external accounts",
+      ],
       tags: ["Python", "Streamlit", "SQLite"],
       repo: "https://github.com/op-poyo/cf_tool",
     },

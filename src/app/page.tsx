@@ -1,11 +1,13 @@
-import { ArrowUpRight, Download, Mail } from "lucide-react";
+import { Download } from "lucide-react";
 import { SITE } from "@/data/site";
 import { GitHubIcon } from "@/components/icons";
+import { EmailAction } from "@/components/email-action";
 import { HeroScreen } from "@/components/hero-screen";
 import { BlurFade } from "@/components/blur-fade";
 import { BentoCard } from "@/components/bento-card";
 import { FunTile } from "@/components/fun-tile";
 import { SkillsGraphTile } from "@/components/skills-graph-tile";
+import { ProjectsGrid } from "@/components/projects-grid";
 import { ExperienceTile } from "@/components/experience-tile";
 import { ContactTile } from "@/components/contact-tile";
 import { FloatingDock } from "@/components/floating-dock";
@@ -101,13 +103,7 @@ export default function HomePage() {
                     <GitHubIcon className="h-3.5 w-3.5" />
                     GitHub
                   </a>
-                  <a
-                    href={`mailto:${SITE.email}`}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-card)] bg-[var(--bg-page)]/80 px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-soft-border)] hover:bg-[var(--accent-soft-bg)]"
-                  >
-                    <Mail className="h-3.5 w-3.5" />
-                    Email
-                  </a>
+                  <EmailAction variant="compact" />
                 </div>
               </BentoCard>
             </BlurFade>
@@ -117,90 +113,9 @@ export default function HomePage() {
               <SkillsGraphTile />
             </BlurFade>
 
-            {/* Row 3: Selected Projects (2×2 grid across full 12-col width) */}
+            {/* Row 3: Selected Projects (2×2 grid that expands over all 4 on delayed hover) */}
             <BlurFade delay={0.18} className="md:col-span-12">
-              <section id="projects" aria-label="Selected projects" className="space-y-3 pt-2">
-                <div className="flex items-baseline justify-between px-1">
-                  <div>
-                    <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent-soft-text)]">
-                      Selected Work
-                    </span>
-                    <h2 className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
-                      Things I&apos;ve built
-                    </h2>
-                  </div>
-                  <a
-                    href={SITE.socials.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--accent-soft-text)]"
-                  >
-                    All repos
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {SITE.projects.map((project) => (
-                    <BentoCard
-                      key={project.title}
-                      className="flex flex-col justify-between gap-5 transition-transform duration-200 hover:-translate-y-0.5"
-                    >
-                      <div className="space-y-2.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <h3 className="font-mono text-sm font-semibold tracking-tight text-[var(--text-primary)]">
-                            {project.title}
-                          </h3>
-                          <span className="font-mono text-xs text-[var(--bronze)]">
-                            {project.year}
-                          </span>
-                        </div>
-                        <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                          {project.summary}
-                        </p>
-                      </div>
-
-                      <div className="space-y-3">
-                        <div className="flex flex-wrap gap-1.5">
-                          {project.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="rounded-md border border-[var(--border-card)]/80 bg-[var(--bg-page)]/65 px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="flex items-center gap-3 border-t border-[var(--border-card)]/70 pt-3 text-xs font-medium">
-                          {project.repo && (
-                            <a
-                              href={project.repo}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="group/item inline-flex items-center gap-1 text-[var(--accent-soft-text)] transition-opacity hover:opacity-80"
-                            >
-                              Source
-                              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5" />
-                            </a>
-                          )}
-                          {project.demo && (
-                            <a
-                              href={project.demo}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="group/item inline-flex items-center gap-1 text-[var(--bronze)] transition-opacity hover:opacity-80"
-                            >
-                              Live
-                              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </BentoCard>
-                  ))}
-                </div>
-              </section>
+              <ProjectsGrid />
             </BlurFade>
 
             {/* Row 4: Experience / Quick CV (7 cols) + Fun / Playground (5 cols) */}
