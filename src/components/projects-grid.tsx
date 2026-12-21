@@ -16,6 +16,7 @@ const QUADRANT_ORIGINS = [
 ];
 
 export function ProjectsGrid() {
+  const [isDesktop, setIsDesktop] = useState(true);
   const [pendingIndex, setPendingIndex] = useState<number | null>(null);
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -27,9 +28,22 @@ export function ProjectsGrid() {
     }
   }, []);
 
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => {
+      setIsDesktop(mq.matches);
+      clearTimer();
+      setPendingIndex(null);
+      setExpandedIndex(null);
+    };
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, [clearTimer]);
+
   const handleCardEnter = useCallback(
     (index: number) => {
-      if (expandedIndex !== null) return;
+      if (!isDesktop || expandedIndex !== null) return;
       clearTimer();
       setPendingIndex(index);
       timerRef.current = window.setTimeout(() => {
@@ -38,19 +52,30 @@ export function ProjectsGrid() {
         timerRef.current = null;
       }, HOVER_DELAY_MS);
     },
-    [clearTimer, expandedIndex]
+    [clearTimer, expandedIndex, isDesktop]
   );
 
   const handleCardLeave = useCallback(() => {
+    if (!isDesktop) return;
     clearTimer();
     setPendingIndex(null);
-  }, [clearTimer]);
+  }, [clearTimer, isDesktop]);
 
   const handleGridLeave = useCallback(() => {
+    if (!isDesktop) return;
     clearTimer();
     setPendingIndex(null);
     setExpandedIndex(null);
-  }, [clearTimer]);
+  }, [clearTimer, isDesktop]);
+
+  const handleCardClick = useCallback(
+    (index: number) => {
+      clearTimer();
+      setPendingIndex(null);
+      setExpandedIndex((prev) => (prev === index ? null : index));
+    },
+    [clearTimer]
+  );
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -68,7 +93,7 @@ export function ProjectsGrid() {
   }, [clearTimer]);
 
   const activeProject =
-    expandedIndex !== null ? SITE.projects[expandedIndex] : null;
+    isDesktop && expandedIndex !== null ? SITE.projects[expandedIndex] : null;
 
   return (
     <section id="projects" aria-label="Selected projects" className="space-y-3 pt-2">
@@ -92,30 +117,32 @@ export function ProjectsGrid() {
         </a>
       </div>
 
-      <div
-        className="relative"
-        onMouseLeave={handleGridLeave}
-      >
+      <div className="relative" onMouseLeave={handleGridLeave}>
         <div
           className={`grid grid-cols-1 gap-4 transition-all duration-300 md:grid-cols-2 ${
-            expandedIndex !== null ? "opacity-15 blur-[1.5px] pointer-events-none" : ""
+            isDesktop && expandedIndex !== null
+              ? "pointer-events-none opacity-15 blur-[1.5px]"
+              : ""
           }`}
         >
           {SITE.projects.map((project, index) => {
-            const isCharging = pendingIndex === index && expandedIndex === null;
+            const isCharging =
+              isDesktop && pendingIndex === index && expandedIndex === null;
+            const isMobileExpanded = !isDesktop && expandedIndex === index;
+
             return (
               <div
                 key={project.title}
                 onMouseEnter={() => handleCardEnter(index)}
                 onMouseLeave={handleCardLeave}
-                onClick={() => {
-                  clearTimer();
-                  setPendingIndex(null);
-                  setExpandedIndex(index);
-                }}
+                onClick={() => handleCardClick(index)}
                 className="cursor-pointer"
               >
-                <BentoCard className="flex h-full flex-col justify-between gap-5 transition-transform duration-200 hover:-translate-y-0.5">
+                <BentoCard
+                  className={`flex h-full flex-col justify-between gap-5 transition-transform duration-200 ${
+                    isDesktop ? "hover:-translate-y-0.5" : ""
+                  } ${isMobileExpanded ? "border-[var(--accent-soft-border)]" : ""}`}
+                >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="font-mono text-sm font-semibold tracking-tight text-[var(--text-primary)]">
@@ -126,8 +153,32 @@ export function ProjectsGrid() {
                       </span>
                     </div>
                     <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {project.summary}
+                      {isMobileExpanded ? project.details : project.summary}
                     </p>
+
+                    <AnimatePresence initial={false}>
+                      {isMobileExpanded && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <ul className="space-y-2 pt-2">
+                            {project.highlights.map((item) => (
+                              <li
+                                key={item}
+                                className="flex items-start gap-2 rounded-lg border border-[var(--border-card)]/75 bg-[var(--bg-page)]/60 px-3 py-2 text-xs leading-relaxed text-[var(--text-secondary)]"
+                              >
+                                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
 
                   <div className="space-y-3">
@@ -170,7 +221,11 @@ export function ProjectsGrid() {
                         )}
                       </div>
                       <span className="font-mono text-[10px] text-[var(--text-muted)]">
-                        hover for details
+                        {isDesktop
+                          ? "hover for details"
+                          : isMobileExpanded
+                            ? "tap to shrink"
+                            : "tap to expand"}
                       </span>
                     </div>
                   </div>
@@ -202,7 +257,7 @@ export function ProjectsGrid() {
               style={{
                 transformOrigin: QUADRANT_ORIGINS[expandedIndex] ?? "50% 50%",
               }}
-              className="absolute inset-0 z-20"
+              className="absolute inset-0 z-20 hidden md:block"
             >
               <BentoCard className="flex h-full flex-col justify-between gap-6 border-[var(--accent-soft-border)] bg-[var(--bg-card)] p-6 shadow-xl shadow-black/10 sm:p-8 dark:shadow-black/45">
                 <div className="space-y-4">
