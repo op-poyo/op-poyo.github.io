@@ -1,31 +1,10 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { MapPin, Clock } from "lucide-react";
 import { SITE } from "@/data/site";
 import { BentoCard } from "./bento-card";
 
 export function LocationTile() {
-  const [time, setTime] = useState<string>("--:--:--");
-
-  useEffect(() => {
-    const format = () =>
-      new Intl.DateTimeFormat("en-GB", {
-        timeZone: SITE.timezone,
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      }).format(new Date());
-
-    setTime(format());
-    const id = setInterval(() => setTime(format()), 1000);
-    return () => clearInterval(id);
-  }, []);
-
   return (
-    <BentoCard className="flex h-full flex-col justify-between gap-8">
-      <div className="flex items-center justify-between gap-2">
+    <BentoCard className="flex h-full flex-col justify-between gap-5">
+      <div className="space-y-3">
         <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-[var(--accent-soft-text)]">
           <span className="relative flex h-2 w-2 shrink-0">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-70" />
@@ -33,20 +12,46 @@ export function LocationTile() {
           </span>
           {SITE.availability}
         </span>
-        <MapPin className="h-4 w-4 shrink-0 text-[var(--bronze)]" />
-      </div>
 
-      <div className="space-y-1.5">
-        <div className="flex items-baseline gap-2 font-mono text-3xl font-semibold tracking-tight tabular-nums text-[var(--text-primary)]">
-          <span>{time}</span>
-          <span className="text-xs font-normal text-[var(--text-muted)]">GMT</span>
+        <div className="space-y-0.5">
+          <h3 className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+            {SITE.name}
+          </h3>
+          <p className="text-sm text-[var(--text-secondary)]">{SITE.degree}</p>
+          <p className="font-mono text-xs text-[var(--text-muted)]">
+            {SITE.location}
+          </p>
         </div>
-        <p className="text-sm text-[var(--text-secondary)]">{SITE.location}</p>
       </div>
 
-      <div className="flex items-center gap-2 border-t border-[var(--border-card)]/70 pt-3.5 text-xs text-[var(--text-secondary)]">
-        <Clock className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
-        <span className="truncate">{SITE.status}</span>
+      <div className="space-y-2 border-t border-[var(--border-card)]/70 pt-3.5">
+        <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--accent-soft-text)]">
+          Achievements
+        </span>
+        <ul className="space-y-1.5 text-sm text-[var(--text-secondary)]">
+          {SITE.achievements.map((item) => (
+            <li key={item} className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--bronze)]" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="space-y-2 border-t border-[var(--border-card)]/70 pt-3.5">
+        <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+          Hobbies
+        </span>
+        <div className="flex flex-wrap gap-1.5">
+          {SITE.hobbies.map((hobby) => (
+            <span
+              key={hobby}
+              className="rounded-full border border-[var(--border-card)] bg-[var(--bg-page)]/70 px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]"
+            >
+              {hobby}
+            </span>
+          ))}
+        </div>
       </div>
     </BentoCard>
   );
