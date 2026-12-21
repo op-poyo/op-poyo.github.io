@@ -5,7 +5,6 @@ import { EmailAction } from "@/components/email-action";
 import { HeroScreen } from "@/components/hero-screen";
 import { BlurFade } from "@/components/blur-fade";
 import { BentoCard } from "@/components/bento-card";
-import { FunTile } from "@/components/fun-tile";
 import { SkillsGraphTile } from "@/components/skills-graph-tile";
 import { ProjectsGrid } from "@/components/projects-grid";
 import { ExperienceTile } from "@/components/experience-tile";
@@ -118,13 +117,9 @@ export default function HomePage() {
               <ProjectsGrid />
             </BlurFade>
 
-            {/* Row 4: Experience / Quick CV (7 cols) + Fun / Playground (5 cols) */}
-            <BlurFade delay={0.22} className="md:col-span-7">
+            {/* Row 4: Experience / Quick CV (full 12-col width) */}
+            <BlurFade delay={0.22} className="md:col-span-12">
               <ExperienceTile />
-            </BlurFade>
-
-            <BlurFade delay={0.26} className="md:col-span-5">
-              <FunTile />
             </BlurFade>
           </div>
         </section>
