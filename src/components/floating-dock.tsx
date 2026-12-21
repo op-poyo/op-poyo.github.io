@@ -89,9 +89,22 @@ export function FloatingDock() {
   const mouseX = useMotionValue(Infinity);
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     setMounted(true);
+
+    const updateVisibility = () => {
+      setVisible(window.scrollY > window.innerHeight * 0.45);
+    };
+
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    window.addEventListener("resize", updateVisibility);
+    return () => {
+      window.removeEventListener("scroll", updateVisibility);
+      window.removeEventListener("resize", updateVisibility);
+    };
   }, []);
 
   const isDark = mounted && resolvedTheme === "dark";
@@ -122,12 +135,15 @@ export function FloatingDock() {
     <div className="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex justify-center px-4">
       <motion.nav
         aria-label="Quick navigation dock"
+        aria-hidden={!visible}
         onMouseMove={(e) => mouseX.set(e.pageX)}
         onMouseLeave={() => mouseX.set(Infinity)}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.35, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-auto flex h-14 items-end gap-2 rounded-full border border-[var(--border-card)] bg-[var(--bg-card)]/90 px-3 pb-2 shadow-lg shadow-black/5 backdrop-blur-md dark:shadow-black/35"
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 24 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className={`flex h-14 items-end gap-2 rounded-full border border-[var(--border-card)] bg-[var(--bg-card)]/90 px-3 pb-2 shadow-lg shadow-black/5 backdrop-blur-md dark:shadow-black/35 ${
+          visible ? "pointer-events-auto" : "pointer-events-none"
+        }`}
       >
         {navItems.map((item) => (
           <DockIcon key={item.label} mouseX={mouseX} item={item} />

@@ -305,8 +305,9 @@ export function ForestBackground() {
         1,
         document.documentElement.scrollHeight - window.innerHeight
       );
-      // Starts as quiet saplings on the opening screen, then grows lushly as you scroll
-      return 0.1 + clamp01(window.scrollY / maxScroll) * 0.9;
+      if (window.scrollY <= 12) return 0;
+      // Fully hidden on the opening start screen, then grows organically as you scroll
+      return clamp01((window.scrollY - 12) / Math.max(1, maxScroll - 12));
     }
 
     let currentP = getTargetScroll();
@@ -362,14 +363,19 @@ export function ForestBackground() {
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx!.clearRect(0, 0, width, height);
 
-      // Soft bottom atmospheric mist glow
+      if (currentP <= 0.002) {
+        rafId = requestAnimationFrame(render);
+        return;
+      }
+
+      // Soft bottom atmospheric mist glow (scales from 0 so start screen is completely clear)
       const mistGrad = ctx!.createLinearGradient(0, height * 0.5, 0, height);
       mistGrad.addColorStop(0, "transparent");
       mistGrad.addColorStop(
         1,
         palette.isDark
-          ? `rgba(127, 168, 126, ${(0.05 + currentP * 0.09).toFixed(3)})`
-          : `rgba(79, 115, 80, ${(0.05 + currentP * 0.1).toFixed(3)})`
+          ? `rgba(127, 168, 126, ${(currentP * 0.14).toFixed(3)})`
+          : `rgba(79, 115, 80, ${(currentP * 0.15).toFixed(3)})`
       );
       ctx!.fillStyle = mistGrad;
       ctx!.fillRect(0, height * 0.5, width, height * 0.5);

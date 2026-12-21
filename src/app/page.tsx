@@ -1,5 +1,6 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download, Mail } from "lucide-react";
 import { SITE } from "@/data/site";
+import { GitHubIcon } from "@/components/icons";
 import { HeroScreen } from "@/components/hero-screen";
 import { BlurFade } from "@/components/blur-fade";
 import { BentoCard } from "@/components/bento-card";
@@ -21,31 +22,64 @@ export default function HomePage() {
         <HeroScreen />
 
         {/* Wide Bento Grid */}
-        <section id="bento" aria-label="Overview" className="scroll-mt-10 pt-6">
+        <section id="bento" aria-label="Overview" className="scroll-mt-6 pt-6">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-            {/* Row 1: About (8 cols) + Location/Status (4 cols) */}
+            {/* Row 1: Intro with Name + CV download (8 cols) + Location/Status (4 cols) */}
             <BlurFade delay={0.05} className="md:col-span-8">
-              <BentoCard className="flex h-full flex-col justify-between gap-5">
-                <div className="space-y-3">
-                  <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent-soft-text)]">
-                    About
-                  </span>
+              <BentoCard className="flex h-full flex-col justify-between gap-6">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+                      {SITE.name}
+                    </h2>
+                    <span className="rounded-full border border-[var(--accent-soft-border)] bg-[var(--accent-soft-bg)] px-2.5 py-0.5 font-mono text-xs font-medium text-[var(--accent-soft-text)]">
+                      @{SITE.handle}
+                    </span>
+                  </div>
+
                   <div className="space-y-2.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
                     {SITE.about.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
                   </div>
+
+                  <div className="flex flex-wrap gap-1.5 pt-0.5">
+                    {SITE.interests.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-[var(--accent-soft-border)]/80 bg-[var(--accent-soft-bg)]/70 px-2.5 py-1 font-mono text-[11px] text-[var(--accent-soft-text)]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {SITE.interests.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-[var(--accent-soft-border)]/80 bg-[var(--accent-soft-bg)]/70 px-2.5 py-1 font-mono text-[11px] text-[var(--accent-soft-text)]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                  <a
+                    href={SITE.cvUrl}
+                    download
+                    className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-strong)] px-4 py-2 text-xs font-medium text-[#f6f2e9] transition-opacity hover:opacity-90 dark:text-[#141210]"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Download CV
+                  </a>
+                  <a
+                    href={SITE.socials.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-card)] bg-[var(--bg-page)]/80 px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-soft-border)] hover:bg-[var(--accent-soft-bg)]"
+                  >
+                    <GitHubIcon className="h-3.5 w-3.5" />
+                    GitHub
+                  </a>
+                  <a
+                    href={`mailto:${SITE.email}`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-card)] bg-[var(--bg-page)]/80 px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-soft-border)] hover:bg-[var(--accent-soft-bg)]"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    Email
+                  </a>
                 </div>
               </BentoCard>
             </BlurFade>
