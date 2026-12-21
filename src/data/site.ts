@@ -45,10 +45,10 @@ export const SITE = {
   email: "hello@example.com",
   cvUrl: "/cv-placeholder.txt",
   about: [
-    "I like building things from first principles — from game-playing bots and neural networks in raw NumPy to fast little utilities I use every day.",
-    "Currently studying Computer Science in London, exploring reinforcement learning, search algorithms, and clean, responsive interfaces.",
+    "I study Computer Science at UCL in London, mostly working on AI, machine learning, and algorithms — building neural networks, game-playing agents, and fast utilities from first principles.",
+    "Outside of code, I picked up a BMO2 Merit, rank in the top 100 UK Catan players, and spend my spare time bouldering and playing puzzle games.",
   ],
-  interests: ["AI / ML", "Game AI", "PyTorch", "Python", "Computer Vision", "Systems"],
+  interests: ["AI & ML", "Algorithms", "Game AI", "PyTorch", "Computer Vision", "Systems"],
   socials: {
     github: "https://github.com/op-poyo",
     linkedin: "https://linkedin.com",
