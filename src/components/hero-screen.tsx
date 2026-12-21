@@ -32,6 +32,15 @@ export function HeroScreen() {
     }, 850);
   }, []);
 
+  const jumpToTop = useCallback(() => {
+    if (jumpingRef.current) return;
+    jumpingRef.current = true;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.setTimeout(() => {
+      jumpingRef.current = false;
+    }, 850);
+  }, []);
+
   useEffect(() => {
     // Show scroll cue only after 5 seconds if the visitor is still on the start screen
     const timer = window.setTimeout(() => {
@@ -39,6 +48,11 @@ export function HeroScreen() {
         setShowCue(true);
       }
     }, 5000);
+
+    const getBentoTop = () => {
+      const bento = document.getElementById("bento");
+      return bento ? bento.offsetTop : window.innerHeight;
+    };
 
     const onScroll = () => {
       if (window.scrollY >= 20) {
@@ -51,9 +65,17 @@ export function HeroScreen() {
         e.preventDefault();
         return;
       }
+      const bentoTop = getBentoTop();
+      // Snap down from start screen to bento
       if (window.scrollY < window.innerHeight * 0.25 && e.deltaY > 8) {
         e.preventDefault();
         jumpToBento();
+        return;
+      }
+      // Snap up from top of bento (or transition zone) back to start screen
+      if (window.scrollY > 20 && window.scrollY <= bentoTop + 40 && e.deltaY < -8) {
+        e.preventDefault();
+        jumpToTop();
       }
     };
 
@@ -63,21 +85,41 @@ export function HeroScreen() {
 
     const onTouchMove = (e: TouchEvent) => {
       if (touchStartYRef.current === null || jumpingRef.current) return;
-      const dy = touchStartYRef.current - (e.touches[0]?.clientY ?? touchStartYRef.current);
+      const dy =
+        touchStartYRef.current -
+        (e.touches[0]?.clientY ?? touchStartYRef.current);
+      const bentoTop = getBentoTop();
+
       if (window.scrollY < window.innerHeight * 0.25 && dy > 28) {
         touchStartYRef.current = null;
         e.preventDefault();
         jumpToBento();
+        return;
+      }
+      if (window.scrollY > 20 && window.scrollY <= bentoTop + 40 && dy < -28) {
+        touchStartYRef.current = null;
+        e.preventDefault();
+        jumpToTop();
       }
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
+      const bentoTop = getBentoTop();
       if (
         window.scrollY < window.innerHeight * 0.25 &&
         (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ")
       ) {
         e.preventDefault();
         jumpToBento();
+        return;
+      }
+      if (
+        window.scrollY > 20 &&
+        window.scrollY <= bentoTop + 40 &&
+        (e.key === "ArrowUp" || e.key === "PageUp")
+      ) {
+        e.preventDefault();
+        jumpToTop();
       }
     };
 
@@ -95,7 +137,7 @@ export function HeroScreen() {
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [jumpToBento]);
+  }, [jumpToBento, jumpToTop]);
 
   return (
     <section
