@@ -31,28 +31,18 @@ export default function HomePage() {
             {/* Row 1: Unified full-width Intro & Summary card */}
             <BlurFade delay={0.05} className="md:col-span-12">
               <BentoCard className="flex flex-col justify-between gap-6 p-6 sm:p-7">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-                        {SITE.name}
-                      </h2>
-                      <span className="rounded-full border border-[var(--accent-soft-border)] bg-[var(--accent-soft-bg)] px-2.5 py-0.5 font-mono text-xs font-medium text-[var(--accent-soft-text)]">
-                        @{SITE.handle}
-                      </span>
-                    </div>
-                    <p className="font-mono text-xs text-[var(--text-muted)]">
-                      {SITE.degree} · {SITE.location}
-                    </p>
-                  </div>
-
-                  <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-[var(--accent-soft-text)]">
-                    <span className="relative flex h-2 w-2 shrink-0">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-70" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]" />
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+                      {SITE.name}
+                    </h2>
+                    <span className="rounded-full border border-[var(--accent-soft-border)] bg-[var(--accent-soft-bg)] px-2.5 py-0.5 font-mono text-xs font-medium text-[var(--accent-soft-text)]">
+                      @{SITE.handle}
                     </span>
-                    {SITE.availability}
-                  </span>
+                  </div>
+                  <p className="font-mono text-xs text-[var(--text-muted)]">
+                    {SITE.degree} · {SITE.location}
+                  </p>
                 </div>
 
                 <div className="max-w-3xl space-y-2.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
