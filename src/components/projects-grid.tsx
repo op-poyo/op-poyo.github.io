@@ -15,6 +15,88 @@ const QUADRANT_ORIGINS = [
   "100% 100%",
 ];
 
+function ProjectGraphic({ title }: { title: string }) {
+  if (title === "catan_1v1_bot") {
+    return (
+      <svg viewBox="0 0 120 72" className="h-14 w-24 shrink-0" aria-hidden="true">
+        <g fill="none" stroke="var(--border-card)" strokeWidth="1.2">
+          <polygon points="42,14 56,22 56,38 42,46 28,38 28,22" fill="var(--accent-soft-bg)" opacity="0.65" />
+          <polygon points="70,14 84,22 84,38 70,46 56,38 56,22" />
+          <polygon points="56,38 70,46 70,62 56,70 42,62 42,46" fill="var(--bronze)" fillOpacity="0.12" />
+        </g>
+        <path d="M 42 46 L 56 38 L 70 46" fill="none" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round" />
+        <circle cx="42" cy="46" r="3.5" fill="var(--accent-strong)" />
+        <circle cx="70" cy="46" r="3.5" fill="var(--bronze)" />
+        <circle cx="56" cy="22" r="2.6" fill="var(--accent)" />
+      </svg>
+    );
+  }
+  if (title === "ai_from_scratch") {
+    return (
+      <svg viewBox="0 0 120 72" className="h-14 w-24 shrink-0" aria-hidden="true">
+        <path d="M 14 58 H 108 M 14 12 V 58" stroke="var(--border-card)" strokeWidth="1.1" />
+        <path
+          d="M 18 18 C 30 20, 38 42, 54 48 C 70 53, 86 54, 106 55"
+          fill="none"
+          stroke="var(--accent)"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 18 24 C 34 30, 44 46, 62 51 C 78 55, 92 56, 106 56"
+          fill="none"
+          stroke="var(--bronze)"
+          strokeWidth="1.3"
+          strokeDasharray="3 3"
+        />
+        <circle cx="18" cy="18" r="2.8" fill="var(--accent-strong)" />
+        <circle cx="54" cy="48" r="2.8" fill="var(--accent)" />
+        <circle cx="106" cy="55" r="2.8" fill="var(--bronze)" />
+      </svg>
+    );
+  }
+  if (title === "book_scanner") {
+    return (
+      <svg viewBox="0 0 120 72" className="h-14 w-24 shrink-0" aria-hidden="true">
+        <polygon
+          points="24,14 96,18 104,58 16,54"
+          fill="var(--accent-soft-bg)"
+          fillOpacity="0.45"
+          stroke="var(--accent)"
+          strokeWidth="1.4"
+        />
+        <line x1="60" y1="16" x2="60" y2="56" stroke="var(--bronze)" strokeWidth="1.2" strokeDasharray="3 2" />
+        <g stroke="var(--accent-strong)" strokeWidth="1.8" fill="none">
+          <path d="M 21 20 L 24 14 L 30 14.5" />
+          <path d="M 90 17.5 L 96 18 L 97.5 24" />
+          <path d="M 102.5 52 L 104 58 L 98 57.5" />
+          <path d="M 22 54.5 L 16 54 L 17.5 48" />
+        </g>
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 120 72" className="h-14 w-24 shrink-0" aria-hidden="true">
+      <g fill="var(--accent-soft-bg)" stroke="var(--border-card)" strokeWidth="0.9">
+        <rect x="16" y="42" width="12" height="16" rx="2" />
+        <rect x="34" y="34" width="12" height="24" rx="2" />
+        <rect x="52" y="28" width="12" height="30" rx="2" />
+        <rect x="70" y="22" width="12" height="36" rx="2" />
+        <rect x="88" y="14" width="12" height="44" rx="2" fill="var(--accent)" fillOpacity="0.35" />
+      </g>
+      <path
+        d="M 22 40 L 40 31 L 58 25 L 76 19 L 94 12"
+        fill="none"
+        stroke="var(--bronze)"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="94" cy="12" r="3" fill="var(--accent-strong)" />
+    </svg>
+  );
+}
+
 export function ProjectsGrid() {
   const [isDesktop, setIsDesktop] = useState(true);
   const [pendingIndex, setPendingIndex] = useState<number | null>(null);
@@ -276,14 +358,19 @@ export function ProjectsGrid() {
                       </p>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => setExpandedIndex(null)}
-                      aria-label="Close project details"
-                      className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border-card)] bg-[var(--bg-page)]/80 text-[var(--text-muted)] transition-colors hover:border-[var(--accent-soft-border)] hover:text-[var(--text-primary)]"
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
+                    <div className="flex items-start gap-3">
+                      <div className="hidden rounded-xl border border-[var(--border-card)]/75 bg-[var(--bg-page)]/60 p-2 lg:block">
+                        <ProjectGraphic title={activeProject.title} />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setExpandedIndex(null)}
+                        aria-label="Close project details"
+                        className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border-card)] bg-[var(--bg-page)]/80 text-[var(--text-muted)] transition-colors hover:border-[var(--accent-soft-border)] hover:text-[var(--text-primary)]"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-2">

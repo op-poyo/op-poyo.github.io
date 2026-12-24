@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ChevronRight, Download, Briefcase, GraduationCap } from "lucide-react";
+import { ChevronRight, Briefcase, GraduationCap } from "lucide-react";
 import { SITE } from "@/data/site";
 import { BentoCard } from "./bento-card";
 import { cn } from "@/lib/utils";
@@ -12,24 +12,13 @@ export function ExperienceTile() {
 
   return (
     <BentoCard id="experience" className="flex h-full flex-col justify-between gap-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent-soft-text)]">
-            Experience & CV
-          </span>
-          <h2 className="mt-1 text-lg font-semibold tracking-tight text-[var(--text-primary)]">
-            Quick Timeline
-          </h2>
-        </div>
-
-        <a
-          href={SITE.cvUrl}
-          download
-          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-soft-border)] bg-[var(--accent-soft-bg)] px-3.5 py-1.5 text-xs font-medium text-[var(--accent-soft-text)] transition-opacity hover:opacity-85"
-        >
-          <Download className="h-3.5 w-3.5" />
-          Download CV (PDF)
-        </a>
+      <div>
+        <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent-soft-text)]">
+          Experience &amp; Education
+        </span>
+        <h2 className="mt-1 text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+          Quick Timeline
+        </h2>
       </div>
 
       <div className="divide-y divide-[var(--border-card)]/70">

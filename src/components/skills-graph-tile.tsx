@@ -304,7 +304,84 @@ export function SkillsGraphTile() {
         </div>
       </div>
 
-      <div className="relative overflow-hidden rounded-xl border border-[var(--border-card)]/80 bg-[var(--bg-page)]/65">
+      {/* Mobile-friendly tappable hub-and-spoke view (< sm) */}
+      <div className="space-y-3 sm:hidden">
+        {(
+          [
+            { kind: "language" as const, heading: "Languages" },
+            { kind: "topic" as const, heading: "Key Topics" },
+          ]
+        )
+          .filter(({ kind }) => filter === "all" || filter === kind || filter === "specific")
+          .map(({ kind, heading }) => (
+            <div key={kind} className="space-y-1.5">
+              <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                {heading}
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {NODES.filter((n) => n.kind === kind).map((hub) => {
+                  const selected = activeId === hub.id;
+                  const isTopic = kind === "topic";
+                  return (
+                    <button
+                      key={hub.id}
+                      type="button"
+                      onClick={() =>
+                        setPinnedId((prev) => (prev === hub.id ? null : hub.id))
+                      }
+                      className={cn(
+                        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
+                        selected
+                          ? isTopic
+                            ? "border-[var(--bronze)] bg-[var(--bronze)]/15 text-[var(--text-primary)]"
+                            : "border-[var(--accent)] bg-[var(--accent-soft-bg)] text-[var(--accent-soft-text)]"
+                          : "border-[var(--border-card)] bg-[var(--bg-page)]/70 text-[var(--text-secondary)]"
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "h-2 w-2 rounded-full",
+                          isTopic ? "bg-[var(--bronze)]" : "bg-[var(--accent-strong)]"
+                        )}
+                      />
+                      {hub.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+
+        <div className="space-y-1.5 rounded-xl border border-[var(--border-card)]/80 bg-[var(--bg-page)]/65 p-3">
+          <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+            {activeNode
+              ? `Connected to ${activeNode.label}`
+              : "Specific skills (tap a hub above to filter)"}
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {NODES.filter((n) => {
+              if (activeId) {
+                return n.id !== activeId && activeNeighbors?.has(n.id);
+              }
+              return n.kind === "specific";
+            }).map((node) => (
+              <button
+                key={node.id}
+                type="button"
+                onClick={() =>
+                  setPinnedId((prev) => (prev === node.id ? null : node.id))
+                }
+                className="rounded-md border border-[var(--border-card)] bg-[var(--bg-card)] px-2 py-1 font-mono text-[11px] text-[var(--text-secondary)]"
+              >
+                {node.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop interactive constellation SVG (>= sm) */}
+      <div className="relative hidden overflow-hidden rounded-xl border border-[var(--border-card)]/80 bg-[var(--bg-page)]/65 sm:block">
         <svg
           viewBox="0 0 900 415"
           className="h-auto w-full select-none"
