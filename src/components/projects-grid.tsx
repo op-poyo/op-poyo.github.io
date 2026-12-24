@@ -207,51 +207,158 @@ function ProjectShowcase({
   );
 }
 
+const CATAN_HEXES: { q: number; r: number; fill: string; num?: string }[] = [
+  // Row -2 (3 hexes)
+  { q: 0, r: -2, fill: "#687889", num: "10" },
+  { q: 1, r: -2, fill: "#74a958", num: "2" },
+  { q: 2, r: -2, fill: "#2d6a4f", num: "9" },
+  // Row -1 (4 hexes)
+  { q: -1, r: -1, fill: "#d4a33a", num: "12" },
+  { q: 0, r: -1, fill: "#b85d3b", num: "6" },
+  { q: 1, r: -1, fill: "#74a958", num: "4" },
+  { q: 2, r: -1, fill: "#b85d3b", num: "10" },
+  // Row 0 (5 hexes)
+  { q: -2, r: 0, fill: "#d4a33a", num: "9" },
+  { q: -1, r: 0, fill: "#2d6a4f", num: "11" },
+  { q: 0, r: 0, fill: "#d6c396" }, // desert
+  { q: 1, r: 0, fill: "#2d6a4f", num: "3" },
+  { q: 2, r: 0, fill: "#687889", num: "8" },
+  // Row 1 (4 hexes)
+  { q: -2, r: 1, fill: "#2d6a4f", num: "8" },
+  { q: -1, r: 1, fill: "#687889", num: "3" },
+  { q: 0, r: 1, fill: "#d4a33a", num: "4" },
+  { q: 1, r: 1, fill: "#74a958", num: "5" },
+  // Row 2 (3 hexes)
+  { q: -2, r: 2, fill: "#b85d3b", num: "5" },
+  { q: -1, r: 2, fill: "#d4a33a", num: "6" },
+  { q: 0, r: 2, fill: "#74a958", num: "11" },
+];
+
+function hexPoints(cx: number, cy: number, radius: number) {
+  const pts: string[] = [];
+  for (let i = 0; i < 6; i++) {
+    const angle = (Math.PI / 180) * (60 * i - 30);
+    pts.push(
+      `${(cx + radius * Math.cos(angle)).toFixed(1)},${(cy + radius * Math.sin(angle)).toFixed(1)}`
+    );
+  }
+  return pts.join(" ");
+}
+
 function CatanHexBackdrop() {
+  const R = 42;
+  const originX = 480;
+  const originY = 200;
+  const sqrt3 = Math.sqrt(3);
+
   return (
     <div
+      data-backdrop="true"
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit] bg-gradient-to-br from-[#c6e1f5] via-[#a9d1ee] to-[#8bbce2] dark:from-[#0f2942] dark:via-[#143758] dark:to-[#0c2136]"
     >
       <svg
-        className="h-full w-full opacity-[0.22] dark:opacity-[0.18]"
+        viewBox="0 0 960 400"
+        preserveAspectRatio="xMidYMid slice"
+        className="h-full w-full opacity-75 dark:opacity-65"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
           <pattern
-            id="catan-hex-grid"
-            width="56"
-            height="97"
+            id="catan-ocean-waves"
+            width="64"
+            height="32"
             patternUnits="userSpaceOnUse"
           >
             <path
-              d="M28 0 L56 16.17 L56 48.5 L28 64.67 L0 48.5 L0 16.17 Z M28 64.67 L28 97 M0 48.5 L0 80.83 L28 97 L56 80.83 L56 48.5"
+              d="M0 16 Q 16 10, 32 16 T 64 16"
               fill="none"
-              stroke="var(--accent)"
-              strokeWidth="1"
-            />
-            <polygon
-              points="28,0 56,16.17 56,48.5 28,64.67 0,48.5 0,16.17"
-              fill="var(--accent-soft-bg)"
-              fillOpacity="0.22"
+              stroke="#ffffff"
+              strokeOpacity="0.14"
+              strokeWidth="1.2"
             />
           </pattern>
-          <radialGradient id="catan-hex-fade" cx="50%" cy="48%" r="68%">
-            <stop offset="0%" stopColor="white" stopOpacity="0.28" />
-            <stop offset="65%" stopColor="white" stopOpacity="0.72" />
-            <stop offset="100%" stopColor="white" stopOpacity="1" />
-          </radialGradient>
-          <mask id="catan-hex-mask">
-            <rect width="100%" height="100%" fill="url(#catan-hex-fade)" />
-          </mask>
         </defs>
-        <rect
-          width="100%"
-          height="100%"
-          fill="url(#catan-hex-grid)"
-          mask="url(#catan-hex-mask)"
+
+        {/* Ocean texture */}
+        <rect width="960" height="400" fill="url(#catan-ocean-waves)" />
+
+        {/* Subtle outer coast glow */}
+        <circle
+          cx={originX}
+          cy={originY}
+          r="210"
+          fill="#f2dfb8"
+          fillOpacity="0.22"
         />
+
+        {/* Full 19-hex Catan island */}
+        <g>
+          {CATAN_HEXES.map((hex) => {
+            const cx = originX + R * sqrt3 * (hex.q + hex.r / 2);
+            const cy = originY + R * 1.5 * hex.r;
+            const isRed = hex.num === "6" || hex.num === "8";
+            return (
+              <g key={`${hex.q},${hex.r}`}>
+                <polygon
+                  points={hexPoints(cx, cy, R - 1.2)}
+                  fill={hex.fill}
+                  fillOpacity="0.88"
+                  stroke="#f4e6c8"
+                  strokeOpacity="0.85"
+                  strokeWidth="2.4"
+                />
+                {hex.num && (
+                  <>
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r="12.5"
+                      fill="#f6ebd4"
+                      fillOpacity="0.92"
+                      stroke="#b89f72"
+                      strokeWidth="1"
+                    />
+                    <text
+                      x={cx}
+                      y={cy + 4}
+                      textAnchor="middle"
+                      fontSize="11"
+                      fontFamily="monospace"
+                      fontWeight="700"
+                      fill={isRed ? "#c0392b" : "#2c241b"}
+                    >
+                      {hex.num}
+                    </text>
+                  </>
+                )}
+              </g>
+            );
+          })}
+        </g>
+
+        {/* Roads & settlements */}
+        <g strokeLinecap="round" strokeLinejoin="round">
+          <path
+            d={`M ${originX - 36} ${originY - 21} L ${originX} ${originY - 42} L ${originX + 36} ${originY - 21} L ${originX + 36} ${originY + 21}`}
+            fill="none"
+            stroke="#e0533c"
+            strokeWidth="4.5"
+          />
+          <path
+            d={`M ${originX - 36} ${originY + 63} L ${originX} ${originY + 42} L ${originX + 36} ${originY + 63}`}
+            fill="none"
+            stroke="#f0b429"
+            strokeWidth="4.5"
+          />
+          <circle cx={originX - 36} cy={originY - 21} r="6.5" fill="#e0533c" stroke="#fff7e6" strokeWidth="2" />
+          <circle cx={originX + 36} cy={originY + 21} r="6.5" fill="#e0533c" stroke="#fff7e6" strokeWidth="2" />
+          <circle cx={originX} cy={originY + 42} r="6.5" fill="#f0b429" stroke="#fff7e6" strokeWidth="2" />
+        </g>
       </svg>
+
+      {/* Soft readability scrim so foreground copy stays sharp */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#f6f2e9]/72 via-[#f6f2e9]/48 to-[#f6f2e9]/35 dark:from-[#0c1d2e]/78 dark:via-[#0c1d2e]/52 dark:to-[#0c1d2e]/38" />
     </div>
   );
 }
@@ -538,7 +645,7 @@ export function ProjectsGrid() {
                     {activeProject.highlights.map((item) => (
                       <div
                         key={item}
-                        className="flex items-start gap-2.5 rounded-xl border border-[var(--border-card)]/75 bg-[var(--bg-page)]/60 px-3.5 py-2.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm"
+                        className="flex items-start gap-2.5 rounded-xl border border-[var(--border-card)]/75 bg-[var(--bg-page)]/80 px-3.5 py-2.5 text-xs leading-relaxed text-[var(--text-secondary)] backdrop-blur-sm sm:text-sm"
                       >
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
                         <span>{item}</span>
