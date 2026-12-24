@@ -207,6 +207,55 @@ function ProjectShowcase({
   );
 }
 
+function CatanHexBackdrop() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+    >
+      <svg
+        className="h-full w-full opacity-[0.22] dark:opacity-[0.18]"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <pattern
+            id="catan-hex-grid"
+            width="56"
+            height="97"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M28 0 L56 16.17 L56 48.5 L28 64.67 L0 48.5 L0 16.17 Z M28 64.67 L28 97 M0 48.5 L0 80.83 L28 97 L56 80.83 L56 48.5"
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="1"
+            />
+            <polygon
+              points="28,0 56,16.17 56,48.5 28,64.67 0,48.5 0,16.17"
+              fill="var(--accent-soft-bg)"
+              fillOpacity="0.22"
+            />
+          </pattern>
+          <radialGradient id="catan-hex-fade" cx="50%" cy="48%" r="68%">
+            <stop offset="0%" stopColor="white" stopOpacity="0.28" />
+            <stop offset="65%" stopColor="white" stopOpacity="0.72" />
+            <stop offset="100%" stopColor="white" stopOpacity="1" />
+          </radialGradient>
+          <mask id="catan-hex-mask">
+            <rect width="100%" height="100%" fill="url(#catan-hex-fade)" />
+          </mask>
+        </defs>
+        <rect
+          width="100%"
+          height="100%"
+          fill="url(#catan-hex-grid)"
+          mask="url(#catan-hex-mask)"
+        />
+      </svg>
+    </div>
+  );
+}
+
 export function ProjectsGrid() {
   const [isDesktop, setIsDesktop] = useState(true);
   const [pendingIndex, setPendingIndex] = useState<number | null>(null);
@@ -288,24 +337,19 @@ export function ProjectsGrid() {
     isDesktop && expandedIndex !== null ? SITE.projects[expandedIndex] : null;
 
   return (
-    <section id="projects" aria-label="Selected projects" className="space-y-3 pt-2">
-      <div className="flex items-baseline justify-between px-1">
-        <div>
-          <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent-soft-text)]">
-            Selected Work
-          </span>
-          <h2 className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
-            Things I&apos;ve built
-          </h2>
-        </div>
+    <section id="projects" aria-label="Things I've built" className="space-y-3.5 pt-2">
+      <div className="flex items-center justify-between gap-3 px-1">
+        <h2 className="text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+          Things I&apos;ve built
+        </h2>
         <a
           href={SITE.socials.github}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--accent-soft-text)]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-card)] bg-[var(--bg-card)]/90 px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] shadow-sm transition-colors hover:border-[var(--accent-soft-border)] hover:bg-[var(--accent-soft-bg)] hover:text-[var(--accent-soft-text)]"
         >
           All repos
-          <ArrowUpRight className="h-3.5 w-3.5" />
+          <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent)]" />
         </a>
       </div>
 
@@ -335,7 +379,10 @@ export function ProjectsGrid() {
                     isDesktop ? "hover:-translate-y-0.5" : ""
                   } ${isMobileExpanded ? "border-[var(--accent-soft-border)]" : ""}`}
                 >
-                  <div className="space-y-2.5">
+                  {isMobileExpanded && project.title === "catan_1v1_bot" && (
+                    <CatanHexBackdrop />
+                  )}
+                  <div className="relative z-10 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="font-mono text-sm font-semibold tracking-tight text-[var(--text-primary)]">
                         {project.title}
@@ -455,7 +502,8 @@ export function ProjectsGrid() {
               className="absolute inset-0 z-20 hidden md:block"
             >
               <BentoCard className="flex h-full flex-col justify-between gap-6 border-[var(--accent-soft-border)] bg-[var(--bg-card)] p-6 shadow-xl shadow-black/10 sm:p-8 dark:shadow-black/45">
-                <div className="space-y-4">
+                {activeProject.title === "catan_1v1_bot" && <CatanHexBackdrop />}
+                <div className="relative z-10 space-y-4">
                   <div className="flex items-start justify-between gap-4">
                     <div className="space-y-1">
                       <div className="flex items-center gap-3">
@@ -499,7 +547,7 @@ export function ProjectsGrid() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-card)]/70 pt-4">
+                <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-card)]/70 pt-4">
                   <div className="flex flex-wrap gap-1.5">
                     {activeProject.tags.map((tag) => (
                       <span
