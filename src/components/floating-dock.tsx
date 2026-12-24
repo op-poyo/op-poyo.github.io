@@ -10,15 +10,16 @@ import {
   type MotionValue,
 } from "motion/react";
 import { useTheme } from "next-themes";
-import { Home, Network, FolderGit2, Briefcase, Mail, Sun, Moon } from "lucide-react";
+import { Home, Network, FolderGit2, Briefcase, Mail, Sun, Moon, Command } from "lucide-react";
 import { GitHubIcon } from "@/components/icons";
 import { SITE } from "@/data/site";
+import { toggleThemeWithTransition } from "@/lib/theme-transition";
 
 interface DockItemConfig {
   label: string;
   href?: string;
   external?: boolean;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   icon: React.ReactNode;
 }
 
@@ -119,6 +120,11 @@ export function FloatingDock() {
 
   const utilItems: DockItemConfig[] = [
     {
+      label: "Command (⌘K)",
+      onClick: () => window.dispatchEvent(new Event("open-command-palette")),
+      icon: <Command className="h-4 w-4" />,
+    },
+    {
       label: "GitHub",
       href: SITE.socials.github,
       external: true,
@@ -126,7 +132,13 @@ export function FloatingDock() {
     },
     {
       label: isDark ? "Light mode" : "Dark mode",
-      onClick: () => setTheme(isDark ? "light" : "dark"),
+      onClick: (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        toggleThemeWithTransition(isDark ? "light" : "dark", setTheme, {
+          x: rect.left + rect.width / 2,
+          y: rect.top + rect.height / 2,
+        });
+      },
       icon: isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />,
     },
   ];

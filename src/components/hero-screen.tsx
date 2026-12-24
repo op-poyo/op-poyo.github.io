@@ -60,7 +60,7 @@ export function HeroScreen() {
         className="space-y-4 will-change-transform"
       >
         <BlurFade delay={0.08} yOffset={12} duration={0.6} inView={false}>
-          <h1 className="text-5xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-7xl">
+          <h1 className="font-serif text-6xl font-normal tracking-tight text-[var(--text-primary)] sm:text-8xl">
             {SITE.name}
           </h1>
         </BlurFade>

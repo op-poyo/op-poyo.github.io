@@ -15,85 +15,195 @@ const QUADRANT_ORIGINS = [
   "100% 100%",
 ];
 
-function ProjectGraphic({ title }: { title: string }) {
-  if (title === "catan_1v1_bot") {
+function ProjectShowcase({
+  project,
+  compact = false,
+}: {
+  project: (typeof SITE.projects)[number];
+  compact?: boolean;
+}) {
+  if (project.image) {
     return (
-      <svg viewBox="0 0 120 72" className="h-14 w-24 shrink-0" aria-hidden="true">
-        <g fill="none" stroke="var(--border-card)" strokeWidth="1.2">
-          <polygon points="42,14 56,22 56,38 42,46 28,38 28,22" fill="var(--accent-soft-bg)" opacity="0.65" />
-          <polygon points="70,14 84,22 84,38 70,46 56,38 56,22" />
-          <polygon points="56,38 70,46 70,62 56,70 42,62 42,46" fill="var(--bronze)" fillOpacity="0.12" />
-        </g>
-        <path d="M 42 46 L 56 38 L 70 46" fill="none" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round" />
-        <circle cx="42" cy="46" r="3.5" fill="var(--accent-strong)" />
-        <circle cx="70" cy="46" r="3.5" fill="var(--bronze)" />
-        <circle cx="56" cy="22" r="2.6" fill="var(--accent)" />
-      </svg>
+      <div
+        className={
+          compact
+            ? "overflow-hidden rounded-xl border border-[var(--border-card)]/80 bg-[var(--bg-page)]/70"
+            : "h-44 w-64 shrink-0 overflow-hidden rounded-xl border border-[var(--border-card)]/80 bg-[var(--bg-page)]/70"
+        }
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={project.image}
+          alt={`${project.title} preview`}
+          className="h-full w-full object-cover"
+        />
+      </div>
     );
   }
-  if (title === "ai_from_scratch") {
+
+  const wrapperClass = compact
+    ? "w-full overflow-hidden rounded-xl border border-[var(--border-card)]/80 bg-[var(--bg-page)]/70 p-2.5"
+    : "w-64 shrink-0 overflow-hidden rounded-xl border border-[var(--border-card)]/80 bg-[var(--bg-page)]/70 p-3";
+
+  if (project.title === "catan_1v1_bot") {
     return (
-      <svg viewBox="0 0 120 72" className="h-14 w-24 shrink-0" aria-hidden="true">
-        <path d="M 14 58 H 108 M 14 12 V 58" stroke="var(--border-card)" strokeWidth="1.1" />
+      <div className={wrapperClass}>
+        <div className="mb-1.5 flex items-center justify-between font-mono text-[9px] text-[var(--text-muted)]">
+          <span>1v1 SVG Board</span>
+          <span className="text-[var(--accent-soft-text)]">MCTS · 311 actions</span>
+        </div>
+        <svg viewBox="0 0 220 116" className="h-auto w-full" aria-hidden="true">
+          <g stroke="var(--border-card)" strokeWidth="1.2">
+            <polygon points="82,12 100,22 100,42 82,52 64,42 64,22" fill="var(--accent-soft-bg)" opacity="0.85" />
+            <polygon points="118,12 136,22 136,42 118,52 100,42 100,22" fill="var(--bronze)" fillOpacity="0.22" />
+            <polygon points="64,42 82,52 82,72 64,82 46,72 46,52" fill="var(--bronze)" fillOpacity="0.14" />
+            <polygon points="100,42 118,52 118,72 100,82 82,72 82,52" fill="var(--accent)" fillOpacity="0.28" />
+            <polygon points="136,42 154,52 154,72 136,82 118,72 118,52" fill="var(--accent-soft-bg)" opacity="0.65" />
+            <polygon points="82,72 100,82 100,102 82,112 64,102 64,82" fill="var(--bg-card)" />
+            <polygon points="118,72 136,82 136,102 118,112 100,102 100,82" fill="var(--bronze)" fillOpacity="0.18" />
+          </g>
+          {[
+            [82, 32, "6"],
+            [118, 32, "9"],
+            [64, 62, "5"],
+            [100, 62, "8"],
+            [136, 62, "4"],
+            [82, 92, "10"],
+            [118, 92, "3"],
+          ].map(([cx, cy, num]) => (
+            <g key={`${cx}-${cy}`}>
+              <circle cx={Number(cx)} cy={Number(cy)} r="8" fill="var(--bg-page)" stroke="var(--border-card)" strokeWidth="1" />
+              <text
+                x={Number(cx)}
+                y={Number(cy) + 3}
+                textAnchor="middle"
+                fontSize="8"
+                fontFamily="monospace"
+                fontWeight="600"
+                fill={num === "6" || num === "8" ? "var(--bronze)" : "var(--text-secondary)"}
+              >
+                {num}
+              </text>
+            </g>
+          ))}
+          <path d="M 82 52 L 100 42 L 118 52 L 118 72" fill="none" stroke="var(--accent-strong)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M 82 72 L 100 82 L 118 72" fill="none" stroke="var(--bronze)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="82" cy="52" r="4.5" fill="var(--accent-strong)" stroke="var(--bg-page)" strokeWidth="1.2" />
+          <circle cx="118" cy="52" r="4.5" fill="var(--accent-strong)" stroke="var(--bg-page)" strokeWidth="1.2" />
+          <circle cx="100" cy="82" r="4.5" fill="var(--bronze)" stroke="var(--bg-page)" strokeWidth="1.2" />
+        </svg>
+      </div>
+    );
+  }
+
+  if (project.title === "ai_from_scratch") {
+    return (
+      <div className={wrapperClass}>
+        <div className="mb-1.5 flex items-center justify-between font-mono text-[9px] text-[var(--text-muted)]">
+          <span>NumPy Backprop</span>
+          <span className="text-[var(--accent-soft-text)]">94.46% MNIST</span>
+        </div>
+        <svg viewBox="0 0 220 116" className="h-auto w-full" aria-hidden="true">
+          <g stroke="var(--border-card)" strokeWidth="1">
+            <line x1="22" y1="98" x2="206" y2="98" />
+            <line x1="22" y1="16" x2="22" y2="98" />
+            <line x1="22" y1="42" x2="206" y2="42" strokeDasharray="2 3" opacity="0.55" />
+            <line x1="22" y1="70" x2="206" y2="70" strokeDasharray="2 3" opacity="0.55" />
+          </g>
+          <path
+            d="M 28 24 C 52 28, 72 64, 108 78 C 142 90, 174 91, 202 92"
+            fill="none"
+            stroke="var(--accent-strong)"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M 28 32 C 56 40, 78 70, 114 82 C 148 92, 176 93, 202 94"
+            fill="none"
+            stroke="var(--bronze)"
+            strokeWidth="1.6"
+            strokeDasharray="4 3"
+          />
+          <circle cx="28" cy="24" r="3.2" fill="var(--accent-strong)" />
+          <circle cx="108" cy="78" r="3.2" fill="var(--accent)" />
+          <circle cx="202" cy="92" r="3.2" fill="var(--bronze)" />
+          <text x="148" y="26" fontSize="8" fontFamily="monospace" fill="var(--accent-soft-text)">— train loss</text>
+          <text x="148" y="38" fontSize="8" fontFamily="monospace" fill="var(--bronze)">--- val loss</text>
+        </svg>
+      </div>
+    );
+  }
+
+  if (project.title === "book_scanner") {
+    return (
+      <div className={wrapperClass}>
+        <div className="mb-1.5 flex items-center justify-between font-mono text-[9px] text-[var(--text-muted)]">
+          <span>Dewarp Pipeline</span>
+          <span className="text-[var(--accent-soft-text)]">DocAligner + OCR</span>
+        </div>
+        <svg viewBox="0 0 220 116" className="h-auto w-full" aria-hidden="true">
+          <polygon
+            points="16,22 92,14 102,94 10,102"
+            fill="var(--accent-soft-bg)"
+            fillOpacity="0.45"
+            stroke="var(--accent)"
+            strokeWidth="1.4"
+          />
+          <line x1="54" y1="18" x2="56" y2="98" stroke="var(--bronze)" strokeWidth="1.2" strokeDasharray="3 2" />
+          <g stroke="var(--accent-strong)" strokeWidth="2" fill="none">
+            <path d="M 13 30 L 16 22 L 24 21" />
+            <path d="M 84 15 L 92 14 L 93 22" />
+            <path d="M 101 86 L 102 94 L 94 95" />
+            <path d="M 18 101 L 10 102 L 11 94" />
+          </g>
+          <path d="M 110 58 H 126 M 122 54 L 126 58 L 122 62" stroke="var(--bronze)" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="136" y="18" width="72" height="80" rx="4" fill="var(--bg-card)" stroke="var(--accent-soft-border)" strokeWidth="1.4" />
+          <g stroke="var(--text-muted)" strokeWidth="1.4" strokeLinecap="round" opacity="0.65">
+            <line x1="146" y1="32" x2="196" y2="32" />
+            <line x1="146" y1="42" x2="192" y2="42" />
+            <line x1="146" y1="52" x2="198" y2="52" />
+            <line x1="146" y1="62" x2="184" y2="62" />
+            <line x1="146" y1="74" x2="194" y2="74" />
+            <line x1="146" y1="84" x2="178" y2="84" />
+          </g>
+        </svg>
+      </div>
+    );
+  }
+
+  return (
+    <div className={wrapperClass}>
+      <div className="mb-1.5 flex items-center justify-between font-mono text-[9px] text-[var(--text-muted)]">
+        <span>Tag &amp; Rating Analytics</span>
+        <span className="text-[var(--accent-soft-text)]">Local SQLite</span>
+      </div>
+      <svg viewBox="0 0 220 116" className="h-auto w-full" aria-hidden="true">
+        <g fill="var(--accent-soft-bg)" stroke="var(--border-card)" strokeWidth="1">
+          <rect x="18" y="68" width="24" height="32" rx="3" />
+          <rect x="52" y="54" width="24" height="46" rx="3" />
+          <rect x="86" y="42" width="24" height="58" rx="3" />
+          <rect x="120" y="34" width="24" height="66" rx="3" />
+          <rect x="154" y="20" width="24" height="80" rx="3" fill="var(--accent)" fillOpacity="0.35" />
+        </g>
         <path
-          d="M 18 18 C 30 20, 38 42, 54 48 C 70 53, 86 54, 106 55"
-          fill="none"
-          stroke="var(--accent)"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M 18 24 C 34 30, 44 46, 62 51 C 78 55, 92 56, 106 56"
+          d="M 30 62 L 64 48 L 98 38 L 132 28 L 166 16 L 198 12"
           fill="none"
           stroke="var(--bronze)"
-          strokeWidth="1.3"
-          strokeDasharray="3 3"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
-        <circle cx="18" cy="18" r="2.8" fill="var(--accent-strong)" />
-        <circle cx="54" cy="48" r="2.8" fill="var(--accent)" />
-        <circle cx="106" cy="55" r="2.8" fill="var(--bronze)" />
-      </svg>
-    );
-  }
-  if (title === "book_scanner") {
-    return (
-      <svg viewBox="0 0 120 72" className="h-14 w-24 shrink-0" aria-hidden="true">
-        <polygon
-          points="24,14 96,18 104,58 16,54"
-          fill="var(--accent-soft-bg)"
-          fillOpacity="0.45"
-          stroke="var(--accent)"
-          strokeWidth="1.4"
-        />
-        <line x1="60" y1="16" x2="60" y2="56" stroke="var(--bronze)" strokeWidth="1.2" strokeDasharray="3 2" />
-        <g stroke="var(--accent-strong)" strokeWidth="1.8" fill="none">
-          <path d="M 21 20 L 24 14 L 30 14.5" />
-          <path d="M 90 17.5 L 96 18 L 97.5 24" />
-          <path d="M 102.5 52 L 104 58 L 98 57.5" />
-          <path d="M 22 54.5 L 16 54 L 17.5 48" />
+        <circle cx="166" cy="16" r="3.5" fill="var(--accent-strong)" />
+        <circle cx="198" cy="12" r="3.5" fill="var(--bronze)" />
+        <g fontSize="7.5" fontFamily="monospace" fill="var(--text-muted)" textAnchor="middle">
+          <text x="30" y="111">DP</text>
+          <text x="64" y="111">Graph</text>
+          <text x="98" y="111">Tree</text>
+          <text x="132" y="111">Math</text>
+          <text x="166" y="111">Greedy</text>
         </g>
       </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 120 72" className="h-14 w-24 shrink-0" aria-hidden="true">
-      <g fill="var(--accent-soft-bg)" stroke="var(--border-card)" strokeWidth="0.9">
-        <rect x="16" y="42" width="12" height="16" rx="2" />
-        <rect x="34" y="34" width="12" height="24" rx="2" />
-        <rect x="52" y="28" width="12" height="30" rx="2" />
-        <rect x="70" y="22" width="12" height="36" rx="2" />
-        <rect x="88" y="14" width="12" height="44" rx="2" fill="var(--accent)" fillOpacity="0.35" />
-      </g>
-      <path
-        d="M 22 40 L 40 31 L 58 25 L 76 19 L 94 12"
-        fill="none"
-        stroke="var(--bronze)"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="94" cy="12" r="3" fill="var(--accent-strong)" />
-    </svg>
+    </div>
   );
 }
 
@@ -247,17 +357,20 @@ export function ProjectsGrid() {
                           transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                           className="overflow-hidden"
                         >
-                          <ul className="space-y-2 pt-2">
-                            {project.highlights.map((item) => (
-                              <li
-                                key={item}
-                                className="flex items-start gap-2 rounded-lg border border-[var(--border-card)]/75 bg-[var(--bg-page)]/60 px-3 py-2 text-xs leading-relaxed text-[var(--text-secondary)]"
-                              >
-                                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                                <span>{item}</span>
-                              </li>
-                            ))}
-                          </ul>
+                          <div className="space-y-2.5 pt-2.5">
+                            <ProjectShowcase project={project} compact />
+                            <ul className="space-y-2">
+                              {project.highlights.map((item) => (
+                                <li
+                                  key={item}
+                                  className="flex items-start gap-2 rounded-lg border border-[var(--border-card)]/75 bg-[var(--bg-page)]/60 px-3 py-2 text-xs leading-relaxed text-[var(--text-secondary)]"
+                                >
+                                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -359,8 +472,8 @@ export function ProjectsGrid() {
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <div className="hidden rounded-xl border border-[var(--border-card)]/75 bg-[var(--bg-page)]/60 p-2 lg:block">
-                        <ProjectGraphic title={activeProject.title} />
+                      <div className="hidden lg:block">
+                        <ProjectShowcase project={activeProject} />
                       </div>
                       <button
                         type="button"

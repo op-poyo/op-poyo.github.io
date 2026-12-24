@@ -12,11 +12,13 @@ import { ContactTile } from "@/components/contact-tile";
 import { FloatingDock } from "@/components/floating-dock";
 import { ForestBackground } from "@/components/forest-background";
 import { ScrollSnapController } from "@/components/scroll-snap-controller";
+import { CommandPalette } from "@/components/command-palette";
 
 export default function HomePage() {
   return (
     <div id="top" className="relative min-h-screen pb-24">
       <ScrollSnapController />
+      <CommandPalette />
       <ForestBackground />
 
       <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -84,6 +86,16 @@ export default function HomePage() {
                       {hobby}
                     </span>
                   ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[var(--border-card)]/75 bg-[var(--bg-page)]/55 px-3.5 py-2.5 text-xs">
+                  <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--accent-soft-text)]">
+                    Currently
+                  </span>
+                  <span className="h-3 w-px bg-[var(--border-card)]" />
+                  <span className="text-[var(--text-secondary)]">
+                    {SITE.currently}
+                  </span>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--border-card)]/70 pt-4">
