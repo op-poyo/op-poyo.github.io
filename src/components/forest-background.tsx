@@ -313,12 +313,47 @@ export function ForestBackground() {
     let currentP = getTargetScroll();
     let targetP = currentP;
     let rafId = 0;
+    let running = false;
+
+    function startLoop() {
+      if (running || document.hidden) return;
+      running = true;
+      rafId = requestAnimationFrame(render);
+    }
+
+    function stopLoop() {
+      if (!running) return;
+      running = false;
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
 
     function onScroll() {
       targetP = getTargetScroll();
+      if (targetP > 0.002 || currentP > 0.002) {
+        startLoop();
+      }
     }
 
+    function onVisibilityChange() {
+      if (document.hidden) {
+        stopLoop();
+      } else if (targetP > 0.002 || currentP > 0.002) {
+        startLoop();
+      }
+    }
+
+    function onResize() {
+      resize();
+      if (targetP > 0.002 || currentP > 0.002) {
+        startLoop();
+      }
+    }
+
+    window.removeEventListener("resize", resize);
+    window.addEventListener("resize", onResize);
     window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     const startTime = performance.now();
 
@@ -364,6 +399,12 @@ export function ForestBackground() {
       ctx!.clearRect(0, 0, width, height);
 
       if (currentP <= 0.002) {
+        if (targetP <= 0.002) {
+          currentP = 0;
+          running = false;
+          rafId = 0;
+          return;
+        }
         rafId = requestAnimationFrame(render);
         return;
       }
@@ -495,15 +536,22 @@ export function ForestBackground() {
       }
 
       ctx!.globalAlpha = 1;
-      rafId = requestAnimationFrame(render);
+      if (running && !document.hidden) {
+        rafId = requestAnimationFrame(render);
+      } else {
+        running = false;
+      }
     }
 
-    rafId = requestAnimationFrame(render);
+    if (targetP > 0.002 || currentP > 0.002) {
+      startLoop();
+    }
 
     return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
+      stopLoop();
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, [resolvedTheme]);
 
