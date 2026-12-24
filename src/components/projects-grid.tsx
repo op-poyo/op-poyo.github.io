@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, Lock, X } from "lucide-react";
 import { SITE } from "@/data/site";
 import { BentoCard } from "./bento-card";
 
@@ -91,6 +91,38 @@ function ProjectShowcase({
           <circle cx="82" cy="52" r="4.5" fill="var(--accent-strong)" stroke="var(--bg-page)" strokeWidth="1.2" />
           <circle cx="118" cy="52" r="4.5" fill="var(--accent-strong)" stroke="var(--bg-page)" strokeWidth="1.2" />
           <circle cx="100" cy="82" r="4.5" fill="var(--bronze)" stroke="var(--bg-page)" strokeWidth="1.2" />
+        </svg>
+      </div>
+    );
+  }
+
+  if (project.title === "fullhouse_poker_bot") {
+    return (
+      <div className={wrapperClass}>
+        <div className="mb-1.5 flex items-center justify-between font-mono text-[9px] text-[var(--text-muted)]">
+          <span>6-Max NLHE</span>
+          <span className="text-[var(--accent-soft-text)]">CQL · ~1ms</span>
+        </div>
+        <svg viewBox="0 0 220 116" className="h-auto w-full" aria-hidden="true">
+          <rect x="6" y="8" width="208" height="100" rx="50" fill="#145338" fillOpacity="0.22" stroke="#d4af37" strokeOpacity="0.55" strokeWidth="1.4" />
+          <rect x="14" y="16" width="192" height="84" rx="42" fill="none" stroke="#d4af37" strokeOpacity="0.35" strokeDasharray="4 3" strokeWidth="1" />
+          <g transform="translate(56, 26) rotate(-8)">
+            <rect width="42" height="58" rx="5" fill="#faf5ea" stroke="#c8bc9e" strokeWidth="1.2" />
+            <text x="7" y="16" fontSize="12" fontWeight="700" fontFamily="monospace" fill="#1b1b1b">A</text>
+            <text x="21" y="42" textAnchor="middle" fontSize="22" fill="#1b1b1b">♠</text>
+          </g>
+          <g transform="translate(98, 28) rotate(7)">
+            <rect width="42" height="58" rx="5" fill="#faf5ea" stroke="#c8bc9e" strokeWidth="1.2" />
+            <text x="7" y="16" fontSize="12" fontWeight="700" fontFamily="monospace" fill="#b83227">K</text>
+            <text x="21" y="42" textAnchor="middle" fontSize="22" fill="#b83227">♥</text>
+          </g>
+          <g transform="translate(166, 70)">
+            <circle r="13" fill="#b83227" stroke="#f7eedc" strokeWidth="2.5" strokeDasharray="5 4" />
+            <circle r="7.5" fill="none" stroke="#f7eedc" strokeWidth="1" opacity="0.8" />
+          </g>
+          <g transform="translate(182, 80)">
+            <circle r="11" fill="#1e293b" stroke="#d4af37" strokeWidth="2.2" strokeDasharray="4 3" />
+          </g>
         </svg>
       </div>
     );
@@ -363,6 +395,111 @@ function CatanHexBackdrop() {
   );
 }
 
+function PokerTableBackdrop() {
+  return (
+    <div
+      data-backdrop="true"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit] bg-gradient-to-br from-[#cfe8d8] via-[#b4dcc5] to-[#98ccb0] dark:from-[#0b3021] dark:via-[#114631] dark:to-[#082419]"
+    >
+      <svg
+        viewBox="0 0 960 400"
+        preserveAspectRatio="xMidYMid slice"
+        className="h-full w-full opacity-80 dark:opacity-75"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <radialGradient id="poker-felt-glow" cx="52%" cy="50%" r="55%">
+            <stop offset="0%" stopColor="#2ca66f" stopOpacity="0.32" />
+            <stop offset="70%" stopColor="#145338" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#071e14" stopOpacity="0.45" />
+          </radialGradient>
+          <pattern
+            id="poker-suits"
+            width="84"
+            height="84"
+            patternUnits="userSpaceOnUse"
+          >
+            <text x="14" y="28" fontSize="14" fill="#ffffff" fillOpacity="0.08">♠</text>
+            <text x="56" y="28" fontSize="14" fill="#d4af37" fillOpacity="0.10">♦</text>
+            <text x="14" y="70" fontSize="14" fill="#d4af37" fillOpacity="0.10">♥</text>
+            <text x="56" y="70" fontSize="14" fill="#ffffff" fillOpacity="0.08">♣</text>
+          </pattern>
+        </defs>
+
+        {/* Felt glow & subtle suit pattern */}
+        <rect width="960" height="400" fill="url(#poker-felt-glow)" />
+        <rect width="960" height="400" fill="url(#poker-suits)" />
+
+        {/* Classic oval poker table rail & gold betting line */}
+        <rect
+          x="36"
+          y="26"
+          width="888"
+          height="348"
+          rx="174"
+          fill="none"
+          stroke="#5c3a21"
+          strokeOpacity="0.55"
+          strokeWidth="16"
+        />
+        <rect
+          x="64"
+          y="50"
+          width="832"
+          height="300"
+          rx="150"
+          fill="none"
+          stroke="#d4af37"
+          strokeOpacity="0.55"
+          strokeWidth="2"
+        />
+        <rect
+          x="74"
+          y="60"
+          width="812"
+          height="280"
+          rx="140"
+          fill="none"
+          stroke="#d4af37"
+          strokeOpacity="0.28"
+          strokeDasharray="6 6"
+          strokeWidth="1.2"
+        />
+
+        {/* Fanned Ace-King pocket cards on right */}
+        <g transform="translate(650, 96) rotate(-11)" opacity="0.88">
+          <rect width="78" height="108" rx="9" fill="#faf4e6" stroke="#c8b998" strokeWidth="1.5" />
+          <text x="12" y="28" fontSize="18" fontWeight="700" fontFamily="monospace" fill="#18181b">A</text>
+          <text x="39" y="74" textAnchor="middle" fontSize="42" fill="#18181b">♠</text>
+        </g>
+        <g transform="translate(716, 108) rotate(8)" opacity="0.88">
+          <rect width="78" height="108" rx="9" fill="#faf4e6" stroke="#c8b998" strokeWidth="1.5" />
+          <text x="12" y="28" fontSize="18" fontWeight="700" fontFamily="monospace" fill="#b83227">K</text>
+          <text x="39" y="74" textAnchor="middle" fontSize="42" fill="#b83227">♥</text>
+        </g>
+
+        {/* Poker chips near bottom-right */}
+        <g transform="translate(822, 272)" opacity="0.88">
+          <circle r="24" fill="#b83227" stroke="#f7eedc" strokeWidth="4.5" strokeDasharray="8 6" />
+          <circle r="14" fill="none" stroke="#f7eedc" strokeWidth="1.5" opacity="0.85" />
+        </g>
+        <g transform="translate(778, 304)" opacity="0.88">
+          <circle r="21" fill="#1e293b" stroke="#d4af37" strokeWidth="4" strokeDasharray="7 5" />
+          <circle r="12" fill="none" stroke="#d4af37" strokeWidth="1.3" opacity="0.85" />
+        </g>
+        <g transform="translate(852, 314)" opacity="0.88">
+          <circle r="19" fill="#2563eb" stroke="#f7eedc" strokeWidth="3.5" strokeDasharray="6 5" />
+          <circle r="10.5" fill="none" stroke="#f7eedc" strokeWidth="1.2" opacity="0.85" />
+        </g>
+      </svg>
+
+      {/* Soft readability scrim so foreground copy stays sharp */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#f6f2e9]/74 via-[#f6f2e9]/50 to-[#f6f2e9]/35 dark:from-[#071f15]/80 dark:via-[#071f15]/54 dark:to-[#071f15]/38" />
+    </div>
+  );
+}
+
 export function ProjectsGrid() {
   const [isDesktop, setIsDesktop] = useState(true);
   const [pendingIndex, setPendingIndex] = useState<number | null>(null);
@@ -489,6 +626,9 @@ export function ProjectsGrid() {
                   {isMobileExpanded && project.title === "catan_1v1_bot" && (
                     <CatanHexBackdrop />
                   )}
+                  {isMobileExpanded && project.title === "fullhouse_poker_bot" && (
+                    <PokerTableBackdrop />
+                  )}
                   <div className="relative z-10 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="font-mono text-sm font-semibold tracking-tight text-[var(--text-primary)]">
@@ -544,6 +684,12 @@ export function ProjectsGrid() {
 
                     <div className="flex items-center justify-between gap-3 border-t border-[var(--border-card)]/70 pt-3 text-xs font-medium">
                       <div className="flex items-center gap-3">
+                        {project.isPrivate && !project.repo && (
+                          <span className="inline-flex items-center gap-1 text-[var(--text-muted)]">
+                            <Lock className="h-3 w-3" />
+                            Private repo
+                          </span>
+                        )}
                         {project.repo && (
                           <a
                             href={project.repo}
@@ -610,6 +756,7 @@ export function ProjectsGrid() {
             >
               <BentoCard className="flex h-full flex-col justify-between gap-6 border-[var(--accent-soft-border)] bg-[var(--bg-card)] p-6 shadow-xl shadow-black/10 sm:p-8 dark:shadow-black/45">
                 {activeProject.title === "catan_1v1_bot" && <CatanHexBackdrop />}
+                {activeProject.title === "fullhouse_poker_bot" && <PokerTableBackdrop />}
                 <div className="relative z-10 space-y-4">
                   <div className="flex items-start justify-between gap-4">
                     <div className="space-y-1">
@@ -667,6 +814,12 @@ export function ProjectsGrid() {
                   </div>
 
                   <div className="flex items-center gap-2.5">
+                    {activeProject.isPrivate && !activeProject.repo && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-card)] bg-[var(--bg-page)]/80 px-3.5 py-2 font-mono text-xs text-[var(--text-muted)] backdrop-blur-sm">
+                        <Lock className="h-3.5 w-3.5" />
+                        Private repo
+                      </span>
+                    )}
                     {activeProject.repo && (
                       <a
                         href={activeProject.repo}
