@@ -39,8 +39,8 @@ export function ContactTile() {
           <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-soft-text)]">
             Get in touch
           </span>
-          <h2 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-            Let&apos;s connect &amp; build.
+          <h2 className="font-serif text-4xl font-normal tracking-tight text-[var(--text-primary)] sm:text-5xl">
+            Let&apos;s connect &amp; <span className="italic">build.</span>
           </h2>
           <p className="mx-auto max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
             Always happy to chat about ML, game AI, interesting tools, or opportunities.

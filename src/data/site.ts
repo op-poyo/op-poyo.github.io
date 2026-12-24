@@ -7,6 +7,7 @@ export interface Project {
   tags: string[];
   repo?: string;
   demo?: string;
+  image?: string;
 }
 
 export interface ExperienceItem {
@@ -42,6 +43,8 @@ export const SITE = {
   degree: "Computer Science · UCL",
   timezone: "Europe/London",
   availability: "Open to opportunities",
+  currently:
+    "Training self-play RL agents for 1v1 Catan, building neural nets from scratch, and bouldering in London.",
   achievements: ["BMO2 Merit", "Top 100 UK Catan Player"],
   hobbies: ["Bouldering", "Puzzle games"],
   email: "hello@example.com",
