@@ -8,6 +8,7 @@ export interface Project {
   repo?: string;
   demo?: string;
   image?: string;
+  isPrivate?: boolean;
 }
 
 export interface ExperienceItem {
@@ -77,6 +78,22 @@ export const SITE = {
       repo: "https://github.com/op-poyo/catan_1v1_bot",
     },
     {
+      title: "fullhouse_poker_bot",
+      year: "2026",
+      summary:
+        "6-max No-Limit Hold'em poker bot combining GTO/CFR+ tables, Bayesian opponent exploitation, and a CQL Q-network ensemble.",
+      details:
+        "A 6-max No-Limit Hold'em bot & paired evaluation harness built for the FullHouse Hackathon — combining precomputed equity & CFR+ tables, Bayesian opponent tracking, and an 8-member Conservative Q-Learning MLP ensemble.",
+      highlights: [
+        "Precomputed 169×169 equity tables, CFR+ Nash HU push/fold, and exact river equity enumeration",
+        "Bayesian exploit bridge tracking per-opponent VPIP, PFR, AFq, and fold-to-bet across 400-hand matches",
+        "8×256 bootstrapped CQL residual Q-network trained via 4-round DAgger on 27,200 matches (770k transitions)",
+        "Paired held-out league evaluator & 2,000-state edge-case fuzzer (~1 ms average decision latency)",
+      ],
+      tags: ["Python", "NumPy", "CFR+", "RL"],
+      isPrivate: true,
+    },
+    {
       title: "ai_from_scratch",
       year: "2026",
       summary:
@@ -107,22 +124,6 @@ export const SITE = {
       ],
       tags: ["Python", "OpenCV", "CV"],
       repo: "https://github.com/op-poyo/book_scanner",
-    },
-    {
-      title: "cf_tool",
-      year: "2025",
-      summary:
-        "Local Codeforces analytics dashboard for tracking rating progression and spotting weak problem topics.",
-      details:
-        "Local-first Codeforces analytics dashboard built from your public submission history to pinpoint weak problem tags, surface ideal virtual contests, and recommend targeted practice problems.",
-      highlights: [
-        "Pulls public Codeforces API data and caches locally in SQLite for instant reloads",
-        "Tag-level solve/fail breakdowns and rating progression analytics",
-        "Recommends past contests for virtual participation and weak-topic problems",
-        "Runs completely locally with Python, Streamlit, and zero external accounts",
-      ],
-      tags: ["Python", "Streamlit", "SQLite"],
-      repo: "https://github.com/op-poyo/cf_tool",
     },
   ] as Project[],
   experience: [

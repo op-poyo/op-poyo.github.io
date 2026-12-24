@@ -122,6 +122,8 @@ export function CommandPalette() {
         setOpen(false);
         if (project.repo) {
           window.open(project.repo, "_blank", "noopener,noreferrer");
+        } else {
+          scrollToId("projects");
         }
       },
     }));
