@@ -96,7 +96,12 @@ export function FloatingDock() {
     setMounted(true);
 
     const updateVisibility = () => {
-      setVisible(window.scrollY > window.innerHeight * 0.45);
+      const contact = document.getElementById("contact");
+      const inHero = window.scrollY <= window.innerHeight * 0.45;
+      const inContact = contact
+        ? window.scrollY + window.innerHeight * 0.55 >= contact.offsetTop
+        : false;
+      setVisible(!inHero && !inContact);
     };
 
     updateVisibility();
