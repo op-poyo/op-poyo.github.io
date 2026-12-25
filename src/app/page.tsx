@@ -51,33 +51,6 @@ export default function HomePage() {
                   ))}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {SITE.interests.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-[var(--accent-soft-border)]/80 bg-[var(--accent-soft-bg)]/70 px-2.5 py-1 font-mono text-[11px] text-[var(--accent-soft-text)]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                  {SITE.achievements.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-full border border-[var(--bronze)]/40 bg-[var(--bronze)]/10 px-2.5 py-1 font-mono text-[11px] text-[var(--bronze)]"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                  {SITE.hobbies.map((hobby) => (
-                    <span
-                      key={hobby}
-                      className="rounded-full border border-[var(--border-card)] bg-[var(--bg-page)]/70 px-2.5 py-1 font-mono text-[11px] text-[var(--text-secondary)]"
-                    >
-                      {hobby}
-                    </span>
-                  ))}
-                </div>
-
                 <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[var(--border-card)]/75 bg-[var(--bg-page)]/55 px-3.5 py-2.5 text-xs">
                   <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--accent-soft-text)]">
                     Currently
