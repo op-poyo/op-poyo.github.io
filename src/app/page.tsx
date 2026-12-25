@@ -12,13 +12,11 @@ import { ContactTile } from "@/components/contact-tile";
 import { FloatingDock } from "@/components/floating-dock";
 import { ForestBackground } from "@/components/forest-background";
 import { ScrollSnapController } from "@/components/scroll-snap-controller";
-import { CommandPalette } from "@/components/command-palette";
 
 export default function HomePage() {
   return (
     <div id="top" className="relative min-h-screen pb-24">
       <ScrollSnapController />
-      <CommandPalette />
       <ForestBackground />
 
       <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
