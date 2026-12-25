@@ -8,6 +8,7 @@ import { BentoCard } from "@/components/bento-card";
 import { SkillsGraphTile } from "@/components/skills-graph-tile";
 import { ProjectsGrid } from "@/components/projects-grid";
 import { ExperienceTile } from "@/components/experience-tile";
+import { AchievementsTile } from "@/components/achievements-tile";
 import { ContactTile } from "@/components/contact-tile";
 import { FloatingDock } from "@/components/floating-dock";
 import { ForestBackground } from "@/components/forest-background";
@@ -92,9 +93,12 @@ export default function HomePage() {
               <ProjectsGrid />
             </BlurFade>
 
-            {/* Row 4: Experience / Quick CV (full 12-col width) */}
-            <BlurFade delay={0.22} className="md:col-span-12">
+            {/* Row 4: Experience / Quick CV (8 cols) + Achievements (4 cols) */}
+            <BlurFade delay={0.22} className="md:col-span-8">
               <ExperienceTile />
+            </BlurFade>
+            <BlurFade delay={0.26} className="md:col-span-4">
+              <AchievementsTile />
             </BlurFade>
           </div>
         </section>

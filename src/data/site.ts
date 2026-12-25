@@ -20,6 +20,11 @@ export interface ExperienceItem {
   highlights: string[];
 }
 
+export interface AchievementItem {
+  title: string;
+  result: string;
+}
+
 export interface BookItem {
   title: string;
   author: string;
@@ -53,6 +58,17 @@ export const SITE = {
     "BMO2 Merit",
     "Top 100 UK Catan",
   ],
+  achievementList: [
+    { title: "British Algorithmic Olympiad", result: "Gold" },
+    { title: "UK AI Olympiad", result: "Gold" },
+    { title: "British Physics Olympiad", result: "Gold" },
+    { title: "BMO2", result: "Merit" },
+    { title: "Ritangle", result: "4th / 2,000+" },
+    { title: "Everesteer AI Hackathon", result: "4th place" },
+    { title: "National Cipher Challenge", result: "Medallist" },
+    { title: "M3 MathWorks Challenge", result: "Hon. Mention" },
+    { title: "UK Catan Ranking", result: "Top 100" },
+  ] satisfies AchievementItem[],
   hobbies: ["Bouldering", "Poker", "Chess", "Puzzle games", "Running"],
   email: "nathan.xu.26@ucl.ac.uk",
   cvUrl: "/cv-placeholder.txt",
