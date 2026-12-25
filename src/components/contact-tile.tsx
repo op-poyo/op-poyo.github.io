@@ -29,7 +29,7 @@ export function ContactTile() {
       ref={sectionRef}
       id="contact"
       aria-label="Contact"
-      className="flex min-h-[82svh] flex-col items-center justify-center py-24 text-center"
+      className="relative flex min-h-[100svh] flex-col items-center justify-center px-4 py-12 text-center"
     >
       <motion.div
         style={{ opacity, y, scale }}

@@ -15,7 +15,7 @@ import { ScrollSnapController } from "@/components/scroll-snap-controller";
 
 export default function HomePage() {
   return (
-    <div id="top" className="relative min-h-screen pb-24">
+    <div id="top" className="relative min-h-screen">
       <ScrollSnapController />
       <ForestBackground />
 
@@ -24,7 +24,7 @@ export default function HomePage() {
         <HeroScreen />
 
         {/* Wide Bento Grid */}
-        <section id="bento" aria-label="Overview" className="scroll-mt-6 pt-6">
+        <section id="bento" aria-label="Overview" className="scroll-mt-6 pt-6 pb-28">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
             {/* Row 1: Unified full-width Intro & Summary card */}
             <BlurFade delay={0.05} className="md:col-span-12">
@@ -101,11 +101,6 @@ export default function HomePage() {
 
         {/* Scroll-in closing Contact section at the very bottom */}
         <ContactTile />
-
-        <footer className="flex items-center justify-between px-1 pb-6 text-xs text-[var(--text-muted)]">
-          <span>© {new Date().getFullYear()} {SITE.name}</span>
-          <span className="font-mono">op-poyo.github.io</span>
-        </footer>
       </main>
 
       <FloatingDock />
