@@ -109,28 +109,38 @@ function buildForest(width: number, height: number) {
     layer: number;
   }[] = [
     // Near foreground framing trees (tall, rich canopies on both edges)
-    { xRatio: 0.015, trunkLen: height * 0.27, angle: -Math.PI / 2 + 0.16, maxDepth: 5, startP: 0.0, layer: 2 },
-    { xRatio: 0.075, trunkLen: height * 0.22, angle: -Math.PI / 2 + 0.08, maxDepth: 5, startP: 0.05, layer: 2 },
-    { xRatio: 0.985, trunkLen: height * 0.28, angle: -Math.PI / 2 - 0.16, maxDepth: 5, startP: 0.0, layer: 2 },
-    { xRatio: 0.925, trunkLen: height * 0.22, angle: -Math.PI / 2 - 0.08, maxDepth: 5, startP: 0.06, layer: 2 },
+    { xRatio: 0.008, trunkLen: height * 0.3, angle: -Math.PI / 2 + 0.18, maxDepth: 5, startP: 0.0, layer: 2 },
+    { xRatio: 0.055, trunkLen: height * 0.25, angle: -Math.PI / 2 + 0.1, maxDepth: 5, startP: 0.02, layer: 2 },
+    { xRatio: 0.11, trunkLen: height * 0.21, angle: -Math.PI / 2 + 0.04, maxDepth: 5, startP: 0.05, layer: 2 },
+    { xRatio: 0.89, trunkLen: height * 0.215, angle: -Math.PI / 2 - 0.05, maxDepth: 5, startP: 0.05, layer: 2 },
+    { xRatio: 0.945, trunkLen: height * 0.255, angle: -Math.PI / 2 - 0.1, maxDepth: 5, startP: 0.02, layer: 2 },
+    { xRatio: 0.992, trunkLen: height * 0.305, angle: -Math.PI / 2 - 0.18, maxDepth: 5, startP: 0.0, layer: 2 },
 
     // Midground grove (dense inward canopy as you scroll through the bento grid)
-    { xRatio: 0.13, trunkLen: height * 0.19, angle: -Math.PI / 2 + 0.04, maxDepth: 5, startP: 0.1, layer: 1 },
-    { xRatio: 0.2, trunkLen: height * 0.16, angle: -Math.PI / 2 - 0.04, maxDepth: 4, startP: 0.16, layer: 1 },
-    { xRatio: 0.28, trunkLen: height * 0.135, angle: -Math.PI / 2 + 0.05, maxDepth: 4, startP: 0.22, layer: 1 },
-    { xRatio: 0.72, trunkLen: height * 0.14, angle: -Math.PI / 2 - 0.05, maxDepth: 4, startP: 0.21, layer: 1 },
-    { xRatio: 0.8, trunkLen: height * 0.165, angle: -Math.PI / 2 + 0.04, maxDepth: 4, startP: 0.15, layer: 1 },
-    { xRatio: 0.87, trunkLen: height * 0.195, angle: -Math.PI / 2 - 0.05, maxDepth: 5, startP: 0.09, layer: 1 },
+    { xRatio: 0.03, trunkLen: height * 0.22, angle: -Math.PI / 2 + 0.06, maxDepth: 5, startP: 0.03, layer: 1 },
+    { xRatio: 0.15, trunkLen: height * 0.2, angle: -Math.PI / 2 + 0.05, maxDepth: 5, startP: 0.06, layer: 1 },
+    { xRatio: 0.21, trunkLen: height * 0.175, angle: -Math.PI / 2 - 0.04, maxDepth: 4, startP: 0.09, layer: 1 },
+    { xRatio: 0.28, trunkLen: height * 0.155, angle: -Math.PI / 2 + 0.05, maxDepth: 4, startP: 0.12, layer: 1 },
+    { xRatio: 0.36, trunkLen: height * 0.135, angle: -Math.PI / 2 - 0.03, maxDepth: 4, startP: 0.15, layer: 1 },
+    { xRatio: 0.64, trunkLen: height * 0.14, angle: -Math.PI / 2 + 0.03, maxDepth: 4, startP: 0.14, layer: 1 },
+    { xRatio: 0.72, trunkLen: height * 0.155, angle: -Math.PI / 2 - 0.05, maxDepth: 4, startP: 0.11, layer: 1 },
+    { xRatio: 0.79, trunkLen: height * 0.18, angle: -Math.PI / 2 + 0.04, maxDepth: 4, startP: 0.08, layer: 1 },
+    { xRatio: 0.85, trunkLen: height * 0.205, angle: -Math.PI / 2 - 0.05, maxDepth: 5, startP: 0.05, layer: 1 },
+    { xRatio: 0.97, trunkLen: height * 0.225, angle: -Math.PI / 2 - 0.06, maxDepth: 5, startP: 0.03, layer: 1 },
 
     // Far misty treeline spanning the full width
-    { xRatio: 0.05, trunkLen: height * 0.15, angle: -Math.PI / 2 + 0.02, maxDepth: 4, startP: 0.12, layer: 0 },
-    { xRatio: 0.17, trunkLen: height * 0.13, angle: -Math.PI / 2 - 0.03, maxDepth: 4, startP: 0.18, layer: 0 },
-    { xRatio: 0.36, trunkLen: height * 0.12, angle: -Math.PI / 2 + 0.04, maxDepth: 4, startP: 0.26, layer: 0 },
-    { xRatio: 0.45, trunkLen: height * 0.105, angle: -Math.PI / 2 - 0.02, maxDepth: 3, startP: 0.3, layer: 0 },
-    { xRatio: 0.55, trunkLen: height * 0.11, angle: -Math.PI / 2 + 0.03, maxDepth: 3, startP: 0.29, layer: 0 },
-    { xRatio: 0.64, trunkLen: height * 0.125, angle: -Math.PI / 2 - 0.04, maxDepth: 4, startP: 0.25, layer: 0 },
-    { xRatio: 0.83, trunkLen: height * 0.135, angle: -Math.PI / 2 + 0.03, maxDepth: 4, startP: 0.17, layer: 0 },
-    { xRatio: 0.95, trunkLen: height * 0.155, angle: -Math.PI / 2 - 0.02, maxDepth: 4, startP: 0.11, layer: 0 },
+    { xRatio: 0.04, trunkLen: height * 0.175, angle: -Math.PI / 2 + 0.02, maxDepth: 4, startP: 0.05, layer: 0 },
+    { xRatio: 0.12, trunkLen: height * 0.16, angle: -Math.PI / 2 - 0.03, maxDepth: 4, startP: 0.08, layer: 0 },
+    { xRatio: 0.2, trunkLen: height * 0.145, angle: -Math.PI / 2 + 0.03, maxDepth: 4, startP: 0.11, layer: 0 },
+    { xRatio: 0.29, trunkLen: height * 0.14, angle: -Math.PI / 2 - 0.02, maxDepth: 4, startP: 0.13, layer: 0 },
+    { xRatio: 0.38, trunkLen: height * 0.13, angle: -Math.PI / 2 + 0.04, maxDepth: 4, startP: 0.15, layer: 0 },
+    { xRatio: 0.46, trunkLen: height * 0.12, angle: -Math.PI / 2 - 0.02, maxDepth: 4, startP: 0.17, layer: 0 },
+    { xRatio: 0.54, trunkLen: height * 0.125, angle: -Math.PI / 2 + 0.03, maxDepth: 4, startP: 0.16, layer: 0 },
+    { xRatio: 0.62, trunkLen: height * 0.135, angle: -Math.PI / 2 - 0.04, maxDepth: 4, startP: 0.14, layer: 0 },
+    { xRatio: 0.71, trunkLen: height * 0.145, angle: -Math.PI / 2 + 0.02, maxDepth: 4, startP: 0.12, layer: 0 },
+    { xRatio: 0.8, trunkLen: height * 0.15, angle: -Math.PI / 2 - 0.03, maxDepth: 4, startP: 0.1, layer: 0 },
+    { xRatio: 0.88, trunkLen: height * 0.165, angle: -Math.PI / 2 + 0.03, maxDepth: 4, startP: 0.07, layer: 0 },
+    { xRatio: 0.96, trunkLen: height * 0.18, angle: -Math.PI / 2 - 0.02, maxDepth: 4, startP: 0.04, layer: 0 },
   ];
 
   function growRecursive(
@@ -143,8 +153,8 @@ function buildForest(width: number, height: number) {
     startP: number,
     layer: number
   ) {
-    const duration = 0.13 + (maxDepth - depth) * 0.014;
-    const endP = Math.min(0.93, startP + duration);
+    const duration = 0.095 + (maxDepth - depth) * 0.01;
+    const endP = Math.min(0.84, startP + duration);
 
     const x1 = x0 + Math.cos(angle) * len;
     const y1 = y0 + Math.sin(angle) * len;
@@ -155,8 +165,8 @@ function buildForest(width: number, height: number) {
     const cx = (x0 + x1) / 2 + nx * bend;
     const cy = (y0 + y1) / 2 + ny * bend;
 
-    const baseThick = layer === 2 ? 8.5 : layer === 1 ? 5.8 : 3.6;
-    const thickness = Math.max(0.85, baseThick * Math.pow(0.67, depth));
+    const baseThick = layer === 2 ? 9.2 : layer === 1 ? 6.2 : 3.9;
+    const thickness = Math.max(0.85, baseThick * Math.pow(0.68, depth));
 
     branches.push({
       x0,
@@ -176,18 +186,18 @@ function buildForest(width: number, height: number) {
 
     // Fuller, richer botanical leaf clusters along upper boughs & twigs
     if (depth >= maxDepth - 2) {
-      const leafCount = depth === maxDepth ? 7 : 4;
+      const leafCount = depth === maxDepth ? 9 : depth === maxDepth - 1 ? 6 : 3;
       for (let i = 0; i < leafCount; i++) {
-        const t = depth === maxDepth ? 0.45 + rand() * 0.55 : 0.4 + rand() * 0.55;
+        const t = depth === maxDepth ? 0.35 + rand() * 0.65 : 0.35 + rand() * 0.6;
         const pos = evalQuad(x0, y0, cx, cy, x1, y1, t);
-        const spread = (rand() - 0.5) * 2.2;
+        const spread = (rand() - 0.5) * 2.4;
         leaves.push({
-          x: pos.x + (rand() - 0.5) * 14,
-          y: pos.y + (rand() - 0.5) * 14,
+          x: pos.x + (rand() - 0.5) * 18,
+          y: pos.y + (rand() - 0.5) * 18,
           angle: angle + spread,
-          size: (layer === 2 ? 14 : layer === 1 ? 11 : 8.5) * (0.75 + rand() * 0.65),
-          startP: Math.min(0.9, endP - 0.03 + rand() * 0.08),
-          endP: Math.min(1.0, endP + 0.1 + rand() * 0.08),
+          size: (layer === 2 ? 16 : layer === 1 ? 13 : 10) * (0.75 + rand() * 0.7),
+          startP: Math.min(0.82, endP - 0.04 + rand() * 0.05),
+          endP: Math.min(0.95, endP + 0.07 + rand() * 0.05),
           phase: rand() * Math.PI * 2,
           shade: Math.floor(rand() * 3),
           layer,
@@ -197,17 +207,24 @@ function buildForest(width: number, height: number) {
 
     if (depth >= maxDepth) return;
 
-    const childCount = depth === 0 ? 2 : rand() > 0.3 ? 2 : 3;
-    const childStartP = startP + duration * 0.64;
+    const childCount =
+      depth === 0
+        ? rand() > 0.5
+          ? 3
+          : 2
+        : depth <= 2 && rand() > 0.58
+          ? 3
+          : 2;
+    const childStartP = startP + duration * 0.52;
 
     for (let i = 0; i < childCount; i++) {
       const spreadBase = childCount === 2 ? (i === 0 ? -1 : 1) : i - 1;
       const angleOffset =
-        spreadBase * (0.28 + rand() * 0.25) + (rand() - 0.5) * 0.12;
-      const nextAngle = angle + angleOffset * 0.86 - 0.02;
-      const nextLen = len * (0.7 + rand() * 0.15);
+        spreadBase * (0.28 + rand() * 0.26) + (rand() - 0.5) * 0.13;
+      const nextAngle = angle + angleOffset * 0.88 - 0.02;
+      const nextLen = len * (0.72 + rand() * 0.15);
 
-      const attachT = i === 0 && depth > 0 ? 0.84 + rand() * 0.16 : 1.0;
+      const attachT = i === 0 && depth > 0 ? 0.82 + rand() * 0.18 : 1.0;
       const pt = evalQuad(x0, y0, cx, cy, x1, y1, attachT);
 
       growRecursive(
@@ -237,31 +254,31 @@ function buildForest(width: number, height: number) {
   }
 
   // Richer understory ferns along the entire bottom edge
-  for (let i = 0; i < 26; i++) {
-    const xr = (i + 0.5) / 26;
-    const count = 2 + Math.floor(rand() * 2);
+  for (let i = 0; i < 38; i++) {
+    const xr = (i + 0.5) / 38;
+    const count = 2 + Math.floor(rand() * 3);
     for (let j = 0; j < count; j++) {
       ferns.push({
         x: width * xr + (rand() - 0.5) * 28,
         y: height + 4,
-        height: 34 + rand() * 68,
-        lean: (rand() - 0.5) * 44,
-        startP: 0.01 + rand() * 0.32,
-        endP: 0.28 + rand() * 0.45,
+        height: 40 + rand() * 82,
+        lean: (rand() - 0.5) * 48,
+        startP: rand() * 0.2,
+        endP: 0.16 + rand() * 0.3,
         phase: rand() * Math.PI * 2,
       });
     }
   }
 
-  const motes: Mote[] = Array.from({ length: 22 }, () => ({
+  const motes: Mote[] = Array.from({ length: 32 }, () => ({
     x: rand() * width,
     y: rand() * height,
     vx: 0.16 + rand() * 0.36,
     vy: 0.12 + rand() * 0.26,
-    size: 3.5 + rand() * 4,
+    size: 3.5 + rand() * 4.5,
     angle: rand() * Math.PI * 2,
     spin: (rand() - 0.5) * 0.016,
-    alpha: 0.16 + rand() * 0.2,
+    alpha: 0.18 + rand() * 0.22,
   }));
 
   return { branches, leaves, ferns, motes };
@@ -306,8 +323,11 @@ export function ForestBackground() {
         document.documentElement.scrollHeight - window.innerHeight
       );
       if (window.scrollY <= 12) return 0;
-      // Fully hidden on the opening start screen, then grows organically as you scroll
-      return clamp01((window.scrollY - 12) / Math.max(1, maxScroll - 12));
+      // Fully hidden on the opening start screen, then surges up quickly into a lush canopy
+      const raw = clamp01(
+        (window.scrollY - 12) / Math.max(1, (maxScroll - 12) * 0.72)
+      );
+      return Math.pow(raw, 0.75);
     }
 
     let currentP = getTargetScroll();
@@ -391,7 +411,7 @@ export function ForestBackground() {
 
     function render(now: number) {
       const tSec = prefersReducedMotion ? 0 : (now - startTime) * 0.001;
-      currentP += (targetP - currentP) * 0.085;
+      currentP += (targetP - currentP) * 0.14;
 
       const palette = getPalette();
 
@@ -421,7 +441,7 @@ export function ForestBackground() {
       ctx!.fillStyle = mistGrad;
       ctx!.fillRect(0, height * 0.5, width, height * 0.5);
 
-      const layerAlpha = [0.2, 0.3, 0.44];
+      const layerAlpha = [0.26, 0.38, 0.54];
 
       for (let layer = 0; layer <= 2; layer++) {
         const baseAlpha = layerAlpha[layer];
@@ -516,8 +536,8 @@ export function ForestBackground() {
         }
       }
 
-      if (!prefersReducedMotion && currentP > 0.25) {
-        const moteVis = clamp01((currentP - 0.25) / 0.35);
+      if (!prefersReducedMotion && currentP > 0.15) {
+        const moteVis = clamp01((currentP - 0.15) / 0.25);
         ctx!.fillStyle = palette.accent;
         for (const m of forest.motes) {
           m.x += m.vx + Math.sin(tSec * 0.6 + m.angle) * 0.25;
