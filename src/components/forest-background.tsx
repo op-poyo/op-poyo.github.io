@@ -39,6 +39,31 @@ interface FernFrond {
   startP: number;
   endP: number;
   phase: number;
+  shade: number;
+}
+
+interface ShrubLeaf {
+  x: number;
+  y: number;
+  angle: number;
+  size: number;
+  startP: number;
+  endP: number;
+  phase: number;
+  shade: number;
+  alpha: number;
+}
+
+interface GrassBlade {
+  x: number;
+  y: number;
+  height: number;
+  lean: number;
+  thickness: number;
+  startP: number;
+  endP: number;
+  phase: number;
+  shade: number;
 }
 
 interface Mote {
@@ -98,6 +123,8 @@ function buildForest(width: number, height: number) {
   const branches: Branch[] = [];
   const leaves: Leaf[] = [];
   const ferns: FernFrond[] = [];
+  const shrubs: ShrubLeaf[] = [];
+  const grass: GrassBlade[] = [];
 
   // Dense, layered grove framing the viewport + full understory treeline
   const treeSeeds: {
@@ -253,19 +280,71 @@ function buildForest(width: number, height: number) {
     );
   }
 
-  // Richer understory ferns along the entire bottom edge
-  for (let i = 0; i < 38; i++) {
-    const xr = (i + 0.5) / 38;
+  // Lush understory shrubs & leafy groundcover mounds along the bottom edge
+  const bushCount = 28;
+  for (let i = 0; i < bushCount; i++) {
+    const xr = (i + 0.5) / bushCount;
+    const edgeBoost = 1 + Math.pow(Math.abs(xr - 0.5) * 2, 1.4) * 0.65;
+    const cx = width * xr + (rand() - 0.5) * 34;
+    const moundHeight = (46 + rand() * 72) * edgeBoost;
+    const moundWidth = 42 + rand() * 58;
+    const bushStart = rand() * 0.16;
+    const leavesInBush = 11 + Math.floor(rand() * 6);
+
+    for (let j = 0; j < leavesInBush; j++) {
+      const a = -Math.PI + rand() * Math.PI; // fan across upper semicircle
+      const dist = 0.25 + Math.pow(rand(), 0.7) * 0.85;
+      const lx = cx + Math.cos(a) * moundWidth * dist;
+      const ly = height + 6 + Math.sin(a) * moundHeight * dist;
+      shrubs.push({
+        x: lx,
+        y: ly,
+        angle: a + (rand() - 0.5) * 0.55,
+        size: (14 + rand() * 14) * (0.85 + edgeBoost * 0.15),
+        startP: bushStart + rand() * 0.1,
+        endP: Math.min(0.68, bushStart + 0.16 + rand() * 0.18),
+        phase: rand() * Math.PI * 2,
+        shade: Math.floor(rand() * 3),
+        alpha: 0.24 + rand() * 0.24,
+      });
+    }
+  }
+
+  // Soft curving grass & sedge blades carpeting the forest floor
+  const grassCount = 135;
+  for (let i = 0; i < grassCount; i++) {
+    const xr = (i + rand()) / grassCount;
+    const edgeBoost = 1 + Math.pow(Math.abs(xr - 0.5) * 2, 1.5) * 0.45;
+    const startP = rand() * 0.18;
+    grass.push({
+      x: width * xr,
+      y: height + 4,
+      height: (26 + rand() * 66) * edgeBoost,
+      lean: (rand() - 0.5) * 38,
+      thickness: 1.1 + rand() * 1.4,
+      startP,
+      endP: Math.min(0.55, startP + 0.14 + rand() * 0.18),
+      phase: rand() * Math.PI * 2,
+      shade: Math.floor(rand() * 3),
+    });
+  }
+
+  // Richer multi-tier understory ferns along the entire bottom edge
+  for (let i = 0; i < 52; i++) {
+    const xr = (i + 0.5) / 52;
+    const edgeBoost = 1 + Math.pow(Math.abs(xr - 0.5) * 2, 1.6) * 0.45;
     const count = 2 + Math.floor(rand() * 3);
     for (let j = 0; j < count; j++) {
+      const startP = rand() * 0.18;
       ferns.push({
         x: width * xr + (rand() - 0.5) * 28,
         y: height + 4,
-        height: 40 + rand() * 82,
-        lean: (rand() - 0.5) * 48,
-        startP: rand() * 0.2,
-        endP: 0.16 + rand() * 0.3,
+        height: (48 + rand() * 98) * edgeBoost,
+        lean: (rand() - 0.5) * 56,
+        startP,
+        endP: Math.min(0.62, startP + 0.16 + rand() * 0.24),
         phase: rand() * Math.PI * 2,
+        shade: Math.floor(rand() * 3),
       });
     }
   }
@@ -281,7 +360,7 @@ function buildForest(width: number, height: number) {
     alpha: 0.18 + rand() * 0.22,
   }));
 
-  return { branches, leaves, ferns, motes };
+  return { branches, leaves, ferns, shrubs, grass, motes };
 }
 
 export function ForestBackground() {
@@ -503,36 +582,98 @@ export function ForestBackground() {
         }
       }
 
+      // Low leafy understory shrubs
+      for (const s of forest.shrubs) {
+        const rawT = clamp01((currentP - s.startP) / (s.endP - s.startP));
+        if (rawT <= 0.001) continue;
+        const bloom = easeOutBack(rawT);
+
+        const swayX = Math.sin(tSec * 0.95 + s.phase) * 2.6;
+        const swayY = Math.cos(tSec * 0.8 + s.phase) * 1.1;
+        const flutter = Math.sin(tSec * 1.2 + s.phase) * 0.06;
+
+        ctx!.fillStyle =
+          s.shade === 0
+            ? palette.accent
+            : s.shade === 1
+              ? palette.accentStrong
+              : palette.leafSoft;
+        ctx!.globalAlpha = s.alpha * Math.min(1, rawT * 1.2);
+
+        drawLeafShape(
+          ctx!,
+          s.x + swayX,
+          s.y + swayY,
+          s.angle + flutter,
+          s.size * bloom
+        );
+      }
+
+      // Forest floor grass & sedge blades
+      for (const g of forest.grass) {
+        const rawT = clamp01((currentP - g.startP) / (g.endP - g.startP));
+        if (rawT <= 0.001) continue;
+        const growT = easeOutCubic(rawT);
+
+        const sway = Math.sin(tSec * 1.3 + g.phase) * 5.2 * growT;
+        const tipX = g.x + (g.lean + sway) * growT;
+        const tipY = g.y - g.height * growT;
+        const ctrlX = g.x + g.lean * 0.28 * growT;
+        const ctrlY = g.y - g.height * 0.58 * growT;
+
+        ctx!.beginPath();
+        ctx!.moveTo(g.x, g.y);
+        ctx!.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
+        ctx!.strokeStyle =
+          g.shade === 0
+            ? palette.accent
+            : g.shade === 1
+              ? palette.accentStrong
+              : palette.leafSoft;
+        ctx!.globalAlpha = 0.32 * growT;
+        ctx!.lineWidth = g.thickness;
+        ctx!.lineCap = "round";
+        ctx!.stroke();
+      }
+
+      // Multi-tier understory ferns
       for (const f of forest.ferns) {
         const rawT = clamp01((currentP - f.startP) / (f.endP - f.startP));
         if (rawT <= 0.001) continue;
         const growT = easeOutCubic(rawT);
 
-        const sway = Math.sin(tSec * 1.05 + f.phase) * 4.8 * growT;
+        const sway = Math.sin(tSec * 1.05 + f.phase) * 5.2 * growT;
         const tipX = f.x + (f.lean + sway) * growT;
         const tipY = f.y - f.height * growT;
         const ctrlX = f.x + f.lean * 0.35 * growT;
         const ctrlY = f.y - f.height * 0.55 * growT;
 
+        const fernColor =
+          f.shade === 0
+            ? palette.accent
+            : f.shade === 1
+              ? palette.accentStrong
+              : palette.leafSoft;
+
         ctx!.beginPath();
         ctx!.moveTo(f.x, f.y);
         ctx!.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
-        ctx!.strokeStyle = palette.accent;
-        ctx!.globalAlpha = 0.3 * growT;
-        ctx!.lineWidth = 1.5;
+        ctx!.strokeStyle = fernColor;
+        ctx!.globalAlpha = 0.38 * growT;
+        ctx!.lineWidth = 1.65;
         ctx!.lineCap = "round";
         ctx!.stroke();
 
-        const pairs = 4;
-        ctx!.fillStyle = palette.accent;
+        const pairs = 6;
+        ctx!.fillStyle = fernColor;
         for (let i = 1; i <= pairs; i++) {
           const ft = (i / (pairs + 0.5)) * growT;
-          if (ft <= 0.15) continue;
+          if (ft <= 0.12) continue;
           const pt = evalQuad(f.x, f.y, ctrlX, ctrlY, tipX, tipY, ft / growT);
-          const lSize = (7.5 - i) * growT;
-          ctx!.globalAlpha = 0.28 * growT;
-          drawLeafShape(ctx!, pt.x, pt.y, -Math.PI / 2 - 0.7, lSize);
-          drawLeafShape(ctx!, pt.x, pt.y, -Math.PI / 2 + 0.7, lSize);
+          const lSize = (9.5 - i * 1.1) * growT;
+          ctx!.globalAlpha = 0.36 * growT;
+          drawLeafShape(ctx!, pt.x, pt.y, -Math.PI / 2 - 0.72, lSize);
+          drawLeafShape(ctx!, pt.x, pt.y, -Math.PI / 2 + 0.72, lSize);
         }
       }
 
