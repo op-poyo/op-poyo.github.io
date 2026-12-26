@@ -65,6 +65,13 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{localStorage.removeItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;var e=document.documentElement;e.classList.toggle("dark",d);e.style.colorScheme=d?"dark":"light";}catch(t){}`,
+          }}
+        />
+      </head>
       <body className="min-h-screen antialiased selection:bg-[var(--accent)] selection:text-[#f6f2e9]">
         <Providers>{children}</Providers>
       </body>

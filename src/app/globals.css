@@ -9,6 +9,7 @@
 }
 
 :root {
+  color-scheme: light;
   --bg-page: #f6f2e9;
   --bg-card: #efe9dc;
   --bg-card-subtle: #e7dfd0;
@@ -28,6 +29,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --bg-page: #141210;
   --bg-card: #1c1a17;
   --bg-card-subtle: #24201c;
