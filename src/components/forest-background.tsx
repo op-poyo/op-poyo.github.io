@@ -498,13 +498,13 @@ export function ForestBackground() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    let width = window.innerWidth;
+    let width = document.documentElement.clientWidth || window.innerWidth;
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let forest = buildForest(width, height);
 
     function resize() {
-      width = window.innerWidth;
+      width = document.documentElement.clientWidth || window.innerWidth;
       height = window.innerHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas!.width = Math.floor(width * dpr);

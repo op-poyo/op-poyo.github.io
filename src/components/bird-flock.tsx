@@ -191,12 +191,14 @@ export function BirdFlock() {
       last = now;
       const isDark = document.documentElement.classList.contains("dark");
 
-      // Fade the flock in as the contact screen settles into view
+      // Fade the flock in as the contact screen settles into view (instant under reduced motion)
       const rect = canvas!.getBoundingClientRect();
-      const alpha = Math.max(
-        0,
-        Math.min(1, 1.25 - Math.abs(rect.top) / (window.innerHeight * 0.5))
-      );
+      const alpha = reducedMotion
+        ? 1
+        : Math.max(
+            0,
+            Math.min(1, 1.25 - Math.abs(rect.top) / (window.innerHeight * 0.5))
+          );
 
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx!.clearRect(0, 0, width, height);
@@ -275,6 +277,16 @@ export function BirdFlock() {
     );
     observer.observe(section);
 
+    const themeObserver = reducedMotion
+      ? new MutationObserver(() => {
+          if (inView) requestAnimationFrame(render);
+        })
+      : null;
+    themeObserver?.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
     window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", onVisibility);
     section.addEventListener("pointermove", onPointerMove);
@@ -284,6 +296,7 @@ export function BirdFlock() {
     return () => {
       stop();
       observer.disconnect();
+      themeObserver?.disconnect();
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisibility);
       section.removeEventListener("pointermove", onPointerMove);

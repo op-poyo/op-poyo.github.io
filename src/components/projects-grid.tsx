@@ -613,10 +613,23 @@ export function ProjectsGrid() {
             return (
               <div
                 key={project.title}
+                role="button"
+                tabIndex={0}
+                aria-expanded={expandedIndex === index}
+                aria-label={`View details for ${project.title}`}
                 onMouseEnter={() => handleCardEnter(index)}
                 onMouseLeave={handleCardLeave}
                 onClick={() => handleCardClick(index)}
-                className="cursor-pointer"
+                onKeyDown={(e) => {
+                  if (
+                    e.target === e.currentTarget &&
+                    (e.key === "Enter" || e.key === " ")
+                  ) {
+                    e.preventDefault();
+                    handleCardClick(index);
+                  }
+                }}
+                className="cursor-pointer rounded-2xl"
               >
                 <BentoCard
                   className={`flex h-full flex-col justify-between gap-5 transition-transform duration-200 ${
