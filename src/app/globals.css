@@ -78,3 +78,9 @@ body {
 ::view-transition-new(root) {
   z-index: 9999;
 }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
