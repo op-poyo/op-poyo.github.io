@@ -6,7 +6,7 @@ import { ArrowUpRight, Download } from "lucide-react";
 import { GitHubIcon } from "@/components/icons";
 import { EmailAction } from "@/components/email-action";
 import { KoiPond } from "@/components/koi-pond";
-import { SITE } from "@/data/site";
+import { HAS_CV, SITE } from "@/data/site";
 
 const LINKS = [
   { label: "GitHub", href: SITE.socials.github },
@@ -68,6 +68,7 @@ export function ContactTile() {
                 <ArrowUpRight className="h-3.5 w-3.5 text-[var(--bronze)] transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-[var(--accent)]" />
               </a>
             ))}
+            {HAS_CV && (
             <a
               href={SITE.cvUrl}
               download
@@ -76,6 +77,7 @@ export function ContactTile() {
               <Download className="h-3.5 w-3.5 text-[var(--accent)]" />
               <span>CV (PDF)</span>
             </a>
+            )}
           </div>
         </div>
       </motion.div>

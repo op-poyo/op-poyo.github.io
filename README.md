@@ -32,7 +32,7 @@ Almost all content lives in one file: **`src/data/site.ts`**.
 
 ### 2. Replace the CV PDF
 1. Drop your real PDF into `public/cv.pdf` (and delete `public/cv-placeholder.txt`).
-2. Update `SITE.cvUrl` in `src/data/site.ts` to `"/cv.pdf"`.
+2. Update `SITE.cvUrl` in `src/data/site.ts` to `"/cv.pdf"`. The CV buttons are hidden while it still points at the placeholder.
 
 ### 3. Edit the Skills Graph
 Open **`src/components/skills-graph-tile.tsx`**:

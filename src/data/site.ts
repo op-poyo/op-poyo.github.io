@@ -71,6 +71,7 @@ export const SITE = {
   ] satisfies AchievementItem[],
   hobbies: ["Bouldering", "Poker", "Chess", "Puzzle games", "Running"],
   email: "nathan.xu.26@ucl.ac.uk",
+  // CV buttons stay hidden until this points at a real file such as "/cv.pdf".
   cvUrl: "/cv-placeholder.txt",
   about: [
     "I study MEng Robotics and Artificial Intelligence at UCL in London, mostly working on machine learning, game-playing agents, computer vision, and algorithms — building neural networks and tools from first principles.",
@@ -222,3 +223,5 @@ export const SITE = {
     { title: "Midnight Pretenders", artist: "Tomoko Aran", vibe: "Evening walk" },
   ] satisfies TrackItem[],
 };
+
+export const HAS_CV = !SITE.cvUrl.includes("placeholder");

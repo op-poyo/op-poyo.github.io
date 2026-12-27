@@ -1,5 +1,5 @@
 import { Download } from "lucide-react";
-import { SITE } from "@/data/site";
+import { HAS_CV, SITE } from "@/data/site";
 import { GitHubIcon } from "@/components/icons";
 import { EmailAction } from "@/components/email-action";
 import { HeroScreen } from "@/components/hero-screen";
@@ -61,6 +61,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--border-card)]/70 pt-4">
+                  {HAS_CV && (
                   <a
                     href={SITE.cvUrl}
                     download
@@ -69,6 +70,7 @@ export default function HomePage() {
                     <Download className="h-3.5 w-3.5" />
                     Download CV
                   </a>
+                  )}
                   <a
                     href={SITE.socials.github}
                     target="_blank"
