@@ -12,6 +12,7 @@ import { AchievementsTile } from "@/components/achievements-tile";
 import { ContactTile } from "@/components/contact-tile";
 import { FloatingDock } from "@/components/floating-dock";
 import { ForestBackground } from "@/components/forest-background";
+import { BirdFlock } from "@/components/bird-flock";
 import { ScrollSnapController } from "@/components/scroll-snap-controller";
 
 export default function HomePage() {
@@ -19,6 +20,7 @@ export default function HomePage() {
     <div id="top" className="relative min-h-screen overflow-x-clip">
       <ScrollSnapController />
       <ForestBackground />
+      <BirdFlock />
 
       <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Opening Start Screen: minimal centered name & title with scroll-out transition */}

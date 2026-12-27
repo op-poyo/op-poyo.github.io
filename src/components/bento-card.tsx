@@ -39,6 +39,7 @@ export function BentoCard({
     <div
       id={id}
       ref={ref}
+      data-bird-perch="true"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={cn(
