@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowUpRight, Download } from "lucide-react";
 import { GitHubIcon } from "@/components/icons";
 import { EmailAction } from "@/components/email-action";
-import { KoiPond } from "@/components/koi-pond";
+import { BirdFlock } from "@/components/bird-flock";
 import { HAS_CV, SITE } from "@/data/site";
 
 const LINKS = [
@@ -32,7 +32,7 @@ export function ContactTile() {
       aria-label="Contact"
       className="relative flex min-h-[100svh] flex-col items-center justify-center px-4 py-12 text-center"
     >
-      <KoiPond />
+      <BirdFlock />
       <motion.div
         style={{ opacity, y, scale }}
         className="relative w-full max-w-xl space-y-6 rounded-3xl border border-[var(--border-card)] bg-[var(--bg-card)]/90 px-6 py-12 shadow-[0_2px_20px_rgba(42,34,29,0.05)] backdrop-blur-md will-change-transform sm:px-10 sm:py-14"

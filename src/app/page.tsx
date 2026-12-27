@@ -16,7 +16,7 @@ import { ScrollSnapController } from "@/components/scroll-snap-controller";
 
 export default function HomePage() {
   return (
-    <div id="top" className="relative min-h-screen">
+    <div id="top" className="relative min-h-screen overflow-x-clip">
       <ScrollSnapController />
       <ForestBackground />
 
